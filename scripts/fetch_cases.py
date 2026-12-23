@@ -45,7 +45,13 @@ MAX_CANDIDATES = 18
 HKT = timezone(timedelta(hours=8))
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-DEFAULT_OPENROUTER_MODELS = ["openrouter/free"]
+DEFAULT_OPENROUTER_MODELS = [
+    "google/gemma-4-26b-a4b-it:free",
+    "z-ai/glm-5.3:free",
+    "google/gemma-4-31b-it:free",
+    "nvidia/nemotron-3.5-lightning:free",
+    "openrouter/free",
+]
 
 DEFAULT_GEMINI_MODELS = [
     "gemini-3.6-flash",
@@ -335,7 +341,7 @@ def call_openrouter_structured(
     schema: Type[T],
     temperature: float = 0.3,
 ) -> T:
-    """單次呼叫 OpenRouter Chat Completions API，快速超時並自動重試換路。"""
+    """呼叫 OpenRouter Chat Completions API，關閉冗長推理並支援多免費模型快速切換。"""
     headers = {
         "Authorization": f"Bearer {api_key}",
         "Content-Type": "application/json",
@@ -348,18 +354,19 @@ def call_openrouter_structured(
     )
 
     last_error: Exception | None = None
-    backoffs = [4, 10, 15]
+    backoffs = [3]
 
     for model_name in models:
         for attempt in range(len(backoffs) + 1):
-            payload: dict[str, Any] = {
+            base_payload: dict[str, Any] = {
                 "model": model_name,
                 "messages": [
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": prompt},
                 ],
                 "temperature": temperature,
-                "max_tokens": 3200,
+                "max_tokens": 4500,
+                "reasoning": {"enabled": False},
             }
 
             t0 = time.monotonic()
@@ -368,9 +375,26 @@ def call_openrouter_structured(
                 resp = requests.post(
                     OPENROUTER_URL,
                     headers=headers,
-                    json=payload,
+                    json=base_payload,
                     timeout=(10, 45),
                 )
+
+                # 若模型強制啟用推理而拒絕 enabled=False，改以低強度推理 + 較大輸出上限重試一次
+                if resp.status_code == 400:
+                    log(
+                        f"[WARN] {model_name} 唔接受關閉推理，改用 effort=low 重試一次…",
+                        err=True,
+                    )
+                    fallback_payload = dict(base_payload)
+                    fallback_payload["reasoning"] = {"effort": "low", "exclude": True}
+                    fallback_payload["max_tokens"] = 8000
+                    resp = requests.post(
+                        OPENROUTER_URL,
+                        headers=headers,
+                        json=fallback_payload,
+                        timeout=(10, 45),
+                    )
+
                 elapsed = time.monotonic() - t0
 
                 if resp.status_code in (429, 500, 502, 503, 504):
@@ -384,15 +408,27 @@ def call_openrouter_structured(
                 choices = data.get("choices") or []
                 if not choices:
                     raise ValueError(f"OpenRouter 回傳空 choices：{str(data)[:240]}")
-                content = choices[0].get("message", {}).get("content", "")
+
+                first_choice = choices[0]
+                finish_reason = first_choice.get("finish_reason", "unknown")
+                content = first_choice.get("message", {}).get("content")
                 if isinstance(content, list):
                     content = "".join(
                         part.get("text", "") if isinstance(part, dict) else str(part)
                         for part in content
                     )
+
+                if content is None or not str(content).strip():
+                    raise ValueError(
+                        f"回傳空白 content（finish_reason={finish_reason}，模型可能耗盡推理額度）"
+                    )
+
                 json_text = extract_json_object(str(content))
                 parsed = schema.model_validate_json(json_text)
-                log(f"[INFO] OpenRouter 回覆成功（實際模型：{routed_model}，耗時 {elapsed:.1f} 秒）")
+                log(
+                    f"[INFO] OpenRouter 回覆成功（實際模型：{routed_model}，"
+                    f"finish_reason={finish_reason}，耗時 {elapsed:.1f} 秒）"
+                )
                 return parsed
             except Exception as exc:
                 elapsed = time.monotonic() - t0
@@ -400,13 +436,13 @@ def call_openrouter_structured(
                 if attempt < len(backoffs):
                     wait_s = backoffs[attempt]
                     log(
-                        f"[WARN] OpenRouter ({model_name}) 耗時 {elapsed:.1f} 秒後失敗（{exc}），{wait_s} 秒後重試換路…",
+                        f"[WARN] OpenRouter ({model_name}) 耗時 {elapsed:.1f} 秒後失敗（{exc}），{wait_s} 秒後再試一次…",
                         err=True,
                     )
                     time.sleep(wait_s)
                     continue
                 log(
-                    f"[WARN] OpenRouter ({model_name}) 已達重試上限：{exc}",
+                    f"[WARN] OpenRouter ({model_name}) 略過，轉試下一個免費模型：{exc}",
                     err=True,
                 )
                 break
