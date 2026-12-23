@@ -24,7 +24,7 @@ from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
 
 import feedparser
 import requests
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
 SOURCES_PATH = ROOT_DIR / "scripts" / "sources.json"
@@ -73,29 +73,91 @@ def log(msg: str, err: bool = False) -> None:
 
 class BatchCardItem(BaseModel):
     source_index: int = Field(
-        description="0-based index of the chosen article from the candidate list."
+        default=-1,
+        description="0-based index of the chosen article from the candidate list.",
     )
     title: str = Field(
-        description="Concise, practical Traditional Chinese (Hong Kong) card title, 12 to 28 characters."
+        default="",
+        description="Concise, practical Traditional Chinese (Hong Kong) card title, 12 to 28 characters.",
     )
     category: str = Field(
+        default="個人效率",
         description=(
             "Exactly one category chosen from: 文書與會議, 內容與營銷, 數據與報表, "
             "客戶與營運, 個人效率, 自動化串接."
-        )
+        ),
     )
     audience: str = Field(
-        description="Who benefits most in Hong Kong workplace, e.g. 行政、HR 及項目經理."
+        default="一般職場人士",
+        description="Who benefits most in Hong Kong workplace, e.g. 行政、HR 及項目經理.",
     )
     pain_point: str = Field(
-        description="1 to 2 short sentences describing the concrete workplace problem solved."
+        default="",
+        description="1 to 2 short sentences describing the concrete workplace problem solved.",
     )
     steps: list[str] = Field(
-        description="Exactly 3 concise, actionable steps in Traditional Chinese without numbering prefixes."
+        default_factory=list,
+        description="Exactly 3 concise, actionable steps in Traditional Chinese without numbering prefixes.",
     )
     prompt: str = Field(
-        description="A ready-to-copy Traditional Chinese prompt template with [佔位符] placeholders."
+        default="",
+        description="A ready-to-copy Traditional Chinese prompt template with [佔位符] placeholders.",
     )
+
+    @model_validator(mode="before")
+    @classmethod
+    def normalize_aliases(cls, data: Any) -> Any:
+        if not isinstance(data, dict):
+            return data
+        out = dict(data)
+
+        if "source_index" not in out:
+            for alias in ("index", "article_index"):
+                if alias in out:
+                    out["source_index"] = out[alias]
+                    break
+
+        if isinstance(out.get("source_index"), str):
+            raw_idx = out["source_index"].strip()
+            if raw_idx.lstrip("-").isdigit():
+                out["source_index"] = int(raw_idx)
+
+        if not out.get("pain_point"):
+            for alias in ("painPoint", "problem", "pain"):
+                if out.get(alias):
+                    out["pain_point"] = out[alias]
+                    break
+
+        if not out.get("prompt"):
+            for alias in (
+                "prompt_template",
+                "copyable_prompt",
+                "example_prompt",
+                "template",
+                "ai_prompt",
+                "提示詞",
+            ):
+                if out.get(alias):
+                    out["prompt"] = out[alias]
+                    break
+
+        raw_steps = out.get("steps")
+        if isinstance(raw_steps, str):
+            out["steps"] = [
+                line.strip() for line in raw_steps.splitlines() if line.strip()
+            ]
+        elif isinstance(raw_steps, list):
+            coerced_steps: list[str] = []
+            for s in raw_steps:
+                if isinstance(s, dict):
+                    val = s.get("text") or s.get("step") or s.get("description") or ""
+                    if str(val).strip():
+                        coerced_steps.append(str(val).strip())
+                elif s is not None and str(s).strip():
+                    coerced_steps.append(str(s).strip())
+            out["steps"] = coerced_steps
+
+        return out
 
 
 class BatchCardsOutput(BaseModel):
@@ -300,17 +362,27 @@ def fetch_candidates(
 
 
 def extract_json_object(raw_text: str) -> str:
-    """從模型回覆文字中抽取最外層 JSON 物件，容忍 markdown code fence 或前後雜訊。"""
+    """從模型回覆文字中抽取最外層 JSON 物件，容忍 markdown code fence 或頂層陣列。"""
     text = (raw_text or "").strip()
     if text.startswith("```"):
         text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.IGNORECASE)
         text = re.sub(r"\s*```$", "", text).strip()
+
     if text.startswith("{") and text.endswith("}"):
         return text
-    start = text.find("{")
-    end = text.rfind("}")
-    if start != -1 and end != -1 and end > start:
-        return text[start : end + 1]
+
+    obj_start = text.find("{")
+    obj_end = text.rfind("}")
+    arr_start = text.find("[")
+    arr_end = text.rfind("]")
+
+    # 如果模型直接回傳頂層 JSON 陣列 [{...}, {...}]，自動包成 {"cards": [...]}
+    if arr_start != -1 and arr_end > arr_start and (obj_start == -1 or arr_start < obj_start):
+        arr_text = text[arr_start : arr_end + 1]
+        return f'{{"cards": {arr_text}}}'
+
+    if obj_start != -1 and obj_end != -1 and obj_end > obj_start:
+        return text[obj_start : obj_end + 1]
     return text
 
 
@@ -584,7 +656,7 @@ def generate_cards_batch(
         "- audience：適合邊類香港職場角色（例如：行政、HR、項目經理、數碼營銷）。\n"
         "- pain_point：1–2 句講清楚平時做嘢遇到咩麻煩。\n"
         "- steps：恰好 3 個簡潔實戰步驟（唔好加「1.」「步驟一：」前綴）。\n"
-        "- prompt：可直接複製去 ChatGPT / Gemini / Claude 用嘅繁體中文 Prompt 範本，用 [佔位符] 標示需要自己填嘅位置。\n\n"
+        "- prompt：可直接複製去 ChatGPT / Gemini / Claude 用嘅繁體中文 Prompt 範本，用 [佔位符] 標示需要自己填嘅位置。每張卡片必須包含 \"prompt\" 欄位，切勿漏掉 \"prompt\" 欄位。\n\n"
         "請嚴格只回傳以下 JSON 物件（唔好加任何額外文字或 markdown）：\n"
         '{"cards": [{"source_index": 0, "title": "...", "category": "文書與會議", '
         '"audience": "...", "pain_point": "...", '
@@ -608,15 +680,29 @@ def generate_cards_batch(
         if category not in CATEGORIES:
             category = "個人效率"
 
+        title_text = item.title.strip() or candidate["raw_title"]
+        audience_text = item.audience.strip() or "一般職場人士"
+        pain_text = item.pain_point.strip() or "減少重複人手處理，提升日常工作效率。"
+        prompt_text = item.prompt.strip()
+        if not prompt_text:
+            prompt_text = (
+                f"你係一位熟悉香港職場效率嘅 AI 顧問。請針對「{title_text}」呢個主題，"
+                f"協助【{audience_text}】解決以下痛點：{pain_text}\n"
+                "請根據以下資料，用繁體中文列出：\n"
+                "1. 最簡單易上手嘅執行流程（3 步內）\n"
+                "2. 可以即刻套用嘅檢核清單或範本草稿\n"
+                "3. 避免出錯嘅注意事項\n\n"
+                "我的實際工作內容／資料：\n[貼上你的資料]"
+            )
+
         card = {
             "id": candidate["id"],
-            "title": item.title.strip() or candidate["raw_title"],
+            "title": title_text,
             "category": category,
-            "audience": item.audience.strip() or "一般職場人士",
-            "pain_point": item.pain_point.strip() or "減少重複人手處理，提升日常工作效率。",
+            "audience": audience_text,
+            "pain_point": pain_text,
             "steps": normalize_steps(item.steps),
-            "prompt": item.prompt.strip()
-            or "請根據以下工作情境幫我設計一個自動化處理步驟與清單：[填入你的工作內容]。",
+            "prompt": prompt_text,
             "source_url": candidate["source_url"],
             "source_name": candidate["source_name"],
             "published_date": candidate["published_date"],
