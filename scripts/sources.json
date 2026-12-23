@@ -1,0 +1,37 @@
+[
+  {
+    "name": "n8n Blog",
+    "url": "https://blog.n8n.io/rss/",
+    "enabled": true
+  },
+  {
+    "name": "Zapier Blog",
+    "url": "https://zapier.com/blog/feeds/latest/",
+    "enabled": true
+  },
+  {
+    "name": "Dev.to - AI",
+    "url": "https://dev.to/feed/tag/ai",
+    "enabled": true
+  },
+  {
+    "name": "Dev.to - Automation",
+    "url": "https://dev.to/feed/tag/automation",
+    "enabled": true
+  },
+  {
+    "name": "Hacker News (AI Automation)",
+    "url": "https://hnrss.org/newest?q=AI+workflow+OR+automation",
+    "enabled": true
+  },
+  {
+    "name": "Hacker News (Show HN AI)",
+    "url": "https://hnrss.org/show?q=AI",
+    "enabled": true
+  },
+  {
+    "name": "Simon Willison",
+    "url": "https://simonwillison.net/atom/everything/",
+    "enabled": true
+  }
+]

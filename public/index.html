@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="zh-HK">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI 實戰工作流目錄｜香港職場每日自動化案例</title>
+    <meta
+      name="description"
+      content="每日自動精選最新 AI 工作流與自動化應用案例，以繁體中文（香港職場易讀語氣）整理成包含 3 步做法同可一鍵複製 Prompt 嘅實用卡片。"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <div class="brand-block">
+          <div class="eyebrow">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            每日香港時間 08:00 自動更新
+          </div>
+          <h1>AI 實戰工作流目錄</h1>
+          <p class="subtitle">
+            精選全球最新 AI 與自動化應用，轉化成香港職場即學即用嘅繁體中文工作流卡片。
+          </p>
+        </div>
+        <div class="meta-badges" aria-label="目錄統計資訊">
+          <div class="meta-pill">
+            <span class="meta-label">已收錄</span>
+            <strong id="totalCount">—</strong>
+          </div>
+          <div class="meta-pill">
+            <span class="meta-label">最後更新</span>
+            <strong id="lastUpdated">載入中…</strong>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <div class="toolbar-sticky">
+      <div class="container toolbar-inner">
+        <div class="search-row">
+          <div class="search-box">
+            <svg
+              class="search-icon"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="9" cy="9" r="6"></circle>
+              <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"></path>
+            </svg>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="搜尋標題、適合對象、痛點或 Prompt 關鍵字…"
+              autocomplete="off"
+              aria-label="搜尋案例卡片"
+            />
+            <button
+              id="clearSearch"
+              class="clear-btn"
+              type="button"
+              aria-label="清除搜尋文字"
+              hidden
+            >
+              清除
+            </button>
+          </div>
+          <div id="resultSummary" class="result-summary" aria-live="polite">
+            載入案例中…
+          </div>
+        </div>
+
+        <nav
+          id="categoryFilters"
+          class="category-filters"
+          aria-label="案例分類篩選"
+        ></nav>
+      </div>
+    </div>
+
+    <main class="container main-content">
+      <div id="statusMessage" class="status-box" role="status" hidden></div>
+      <section id="cardsGrid" class="cards-grid" aria-label="AI 應用案例列表"></section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <p>
+          資料由公開 RSS 來源每日自動抓取，並經 AI 自動改寫整理（逢香港時間早上 08:00 透過 GitHub Actions 排程更新）。
+        </p>
+        <p class="footer-note">
+          使用任何 AI Prompt 前，請先移除客戶私隱或公司機密資料，並覆核輸出內容。
+        </p>
+      </div>
+    </footer>
+
+    <script src="./app.js" defer></script>
+  </body>
+</html>
