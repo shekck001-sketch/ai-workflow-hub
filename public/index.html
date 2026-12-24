@@ -11,7 +11,7 @@
     <meta property="og:title" content="朝八 AI 實戰庫｜香港職場每日自動化工作流" />
     <meta
       property="og:description"
-      content="唔講深奧技術，每日 3 分鐘抄走香港打工仔即用嘅 AI 工作流＋Prompt。"
+      content="唔講深奧技術，每日 3 分鐘找到職場最實用嘅 AI 工作流＋Prompt。"
     />
     <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -67,43 +67,50 @@
             每日香港時間 08:00 自動更新
           </div>
           <h1>
-            每日 3 分鐘，抄走香港職場最實用的 <span class="text-accent">AI 工作流</span>
+            每日 3 分鐘，找到職場最實用的 <span class="text-accent">AI 工作流</span>
           </h1>
           <p class="hero-subtitle">
             自動篩選全球最新自動化與 AI 應用案例，改寫成貼地易讀嘅繁體中文卡片——每張附 3 步做法同可一鍵複製 Prompt。
           </p>
 
-          <form id="heroSubscribeForm" class="hero-form" novalidate>
-            <input
-              id="heroEmailInput"
-              type="email"
-              inputmode="email"
-              placeholder="輸入工作電郵（免費訂閱每週精選）"
-              aria-label="輸入電郵地址訂閱每週精選"
-              required
-            />
-            <button type="submit" class="btn btn-primary btn-lg">
-              免費訂閱每週精選
-            </button>
+          <form id="heroSearchForm" class="hero-search-form" role="search">
+            <div class="google-search-box">
+              <svg
+                class="search-icon"
+                viewBox="0 0 20 20"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.9"
+                aria-hidden="true"
+              >
+                <circle cx="9" cy="9" r="6"></circle>
+                <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"></path>
+              </svg>
+              <input
+                id="searchInput"
+                type="search"
+                placeholder="搜尋 AI 工作流、適合對象、痛點或 Prompt 關鍵字…"
+                autocomplete="off"
+                aria-label="搜尋案例卡片"
+              />
+              <button
+                id="clearSearch"
+                class="clear-btn"
+                type="button"
+                aria-label="清除搜尋文字"
+                hidden
+              >
+                清除
+              </button>
+            </div>
           </form>
-          <p id="heroSubscribeMsg" class="form-feedback" aria-live="polite" hidden></p>
-          <p class="trust-note">
-            完全免費 · 逢星期一早上 08:00 發送精選 · 隨時一鍵退訂
-          </p>
-        </div>
 
-        <div class="stats-strip" aria-label="目錄統計資訊">
-          <div class="stat-item">
-            <span class="stat-label">已收錄實戰卡片</span>
-            <strong id="totalCount">—</strong>
-          </div>
-          <div class="stat-item">
-            <span class="stat-label">最後更新時間</span>
-            <strong id="lastUpdated">載入中…</strong>
-          </div>
-          <div class="stat-item">
-            <span class="stat-label">覆蓋職場場景</span>
-            <strong>6 大分類</strong>
+          <div class="hero-meta-line" aria-label="目錄統計資訊">
+            <span>已收錄 <strong id="totalCount">—</strong> 實戰卡片</span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>最後更新 <strong id="lastUpdated">載入中…</strong></span>
+            <span class="meta-sep" aria-hidden="true">·</span>
+            <span>6 大職場分類</span>
           </div>
         </div>
       </div>
@@ -112,49 +119,17 @@
     <!-- Native Editorial Sponsor / Affiliate Slot -->
     <section id="sponsorSlot" class="container sponsor-wrapper" aria-label="精選夥伴資訊" hidden></section>
 
-    <!-- Sticky Search & Filter Toolbar + Directory -->
+    <!-- Slim Sticky Category Filter Bar -->
     <div id="directory" class="toolbar-sticky">
-      <div class="container toolbar-inner">
-        <div class="search-row">
-          <div class="search-box">
-            <svg
-              class="search-icon"
-              viewBox="0 0 20 20"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="1.8"
-              aria-hidden="true"
-            >
-              <circle cx="9" cy="9" r="6"></circle>
-              <path d="M13.5 13.5L17.5 17.5" stroke-linecap="round"></path>
-            </svg>
-            <input
-              id="searchInput"
-              type="search"
-              placeholder="搜尋標題、適合對象、痛點或 Prompt 關鍵字…"
-              autocomplete="off"
-              aria-label="搜尋案例卡片"
-            />
-            <button
-              id="clearSearch"
-              class="clear-btn"
-              type="button"
-              aria-label="清除搜尋文字"
-              hidden
-            >
-              清除
-            </button>
-          </div>
-          <div id="resultSummary" class="result-summary" aria-live="polite">
-            載入案例中…
-          </div>
-        </div>
-
+      <div class="container toolbar-filter-row">
         <nav
           id="categoryFilters"
           class="category-filters"
           aria-label="案例分類篩選"
         ></nav>
+        <div id="resultSummary" class="result-summary" aria-live="polite">
+          載入案例中…
+        </div>
       </div>
     </div>
 

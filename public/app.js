@@ -42,9 +42,7 @@
     categoryFilters: document.getElementById("categoryFilters"),
     cardsGrid: document.getElementById("cardsGrid"),
     statusMessage: document.getElementById("statusMessage"),
-    heroSubscribeForm: document.getElementById("heroSubscribeForm"),
-    heroEmailInput: document.getElementById("heroEmailInput"),
-    heroSubscribeMsg: document.getElementById("heroSubscribeMsg"),
+    heroSearchForm: document.getElementById("heroSearchForm"),
     proPriceMonthly: document.getElementById("proPriceMonthly"),
     proYearlyNote: document.getElementById("proYearlyNote"),
     proCheckoutBtn: document.getElementById("proCheckoutBtn"),
@@ -700,20 +698,16 @@
     elements.modalTabFree.addEventListener("click", () => setModalPlan("free"));
     elements.modalTabPro.addEventListener("click", () => setModalPlan("pro"));
 
-    elements.heroSubscribeForm.addEventListener("submit", async (event) => {
-      event.preventDefault();
-      const submitBtn = elements.heroSubscribeForm.querySelector('button[type="submit"]');
-      const ok = await handleSubscribe({
-        email: elements.heroEmailInput.value,
-        plan: "free",
-        role: "",
-        feedbackEl: elements.heroSubscribeMsg,
-        submitBtn,
+    if (elements.heroSearchForm) {
+      elements.heroSearchForm.addEventListener("submit", (event) => {
+        event.preventDefault();
+        renderCards();
+        const directory = document.getElementById("directory");
+        if (directory) {
+          directory.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
       });
-      if (ok) {
-        elements.heroEmailInput.value = "";
-      }
-    });
+    }
 
     elements.modalSubscribeForm.addEventListener("submit", async (event) => {
       event.preventDefault();
