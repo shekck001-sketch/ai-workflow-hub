@@ -4,6 +4,7 @@
   const CONFIG = window.SITE_CONFIG || {};
   const SUBSCRIBERS_KEY = "hk_ai_workflow_subscribers_v1";
   const LANG_KEY = "hk_ai_workflow_lang_v1";
+  const THEME_KEY = "hk_ai_workflow_theme_v1";
 
   const I18N = {
     "zh-HK": {
@@ -188,6 +189,9 @@
     brandName: document.getElementById("brandName"),
     brandTagline: document.getElementById("brandTagline"),
     footerBrandName: document.getElementById("footerBrandName"),
+    themeToggleBtn: document.getElementById("themeToggleBtn"),
+    iconSun: document.getElementById("iconSun"),
+    iconMoon: document.getElementById("iconMoon"),
     langSelect: document.getElementById("langSelect"),
     heroTitle: document.getElementById("heroTitle"),
     heroSubtitle: document.getElementById("heroSubtitle"),
@@ -284,6 +288,36 @@
 
   function isValidEmail(email) {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function applyTheme(theme) {
+    const isDark = theme === "dark";
+    document.documentElement.setAttribute("data-theme", isDark ? "dark" : "light");
+    try {
+      localStorage.setItem(THEME_KEY, isDark ? "dark" : "light");
+    } catch {
+      // ignore storage errors
+    }
+    if (elements.iconSun && elements.iconMoon) {
+      elements.iconSun.hidden = !isDark;
+      elements.iconMoon.hidden = isDark;
+    }
+  }
+
+  function initTheme() {
+    let saved = "";
+    try {
+      saved = localStorage.getItem(THEME_KEY) || "";
+    } catch {
+      saved = "";
+    }
+    if (saved === "dark" || saved === "light") {
+      applyTheme(saved);
+    } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
+      applyTheme("dark");
+    } else {
+      applyTheme("light");
+    }
   }
 
   function applySiteConfig() {
@@ -518,7 +552,8 @@
 
     if (elements.heroTitle) {
       elements.heroTitle.textContent = "";
-      elements.heroTitle.appendChild(document.createTextNode(t("heroTitlePrefix")));
+      elements.heroTitle.appendChild(document.createTextNode(t("heroTitlePrefix").trimEnd()));
+      elements.heroTitle.appendChild(document.createElement("br"));
       const accent = document.createElement("span");
       accent.className = "text-accent";
       accent.textContent = t("heroTitleAccent");
@@ -1217,6 +1252,13 @@
       });
     }
 
+    if (elements.themeToggleBtn) {
+      elements.themeToggleBtn.addEventListener("click", () => {
+        const current = document.documentElement.getAttribute("data-theme");
+        applyTheme(current === "dark" ? "light" : "dark");
+      });
+    }
+
     document.querySelectorAll("[data-open-subscribe]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const plan = btn.getAttribute("data-open-subscribe") || "free";
@@ -1330,6 +1372,7 @@
     } catch {
       savedLang = "zh-HK";
     }
+    initTheme();
     applySiteConfig();
     bindEvents();
     applyLanguage(savedLang);

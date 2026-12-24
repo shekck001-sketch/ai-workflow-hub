@@ -14,6 +14,7 @@
       content="唔講深奧技術，每日 3 分鐘找到職場最實用嘅 AI 工作流＋Prompt。"
     />
     <meta property="og:type" content="website" />
+    <link rel="icon" type="image/jpeg" href="./assets/logo.jpg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -27,13 +28,8 @@
     <header class="topbar">
       <div class="container topbar-inner">
         <a href="#top" class="brand-lockup" aria-label="返回首頁頂部">
-          <span class="brand-mark" aria-hidden="true">
-            <svg viewBox="0 0 24 24" fill="none">
-              <rect x="3" y="3" width="8" height="8" rx="2.2" fill="currentColor" opacity="0.95" />
-              <rect x="13" y="3" width="8" height="8" rx="2.2" fill="currentColor" opacity="0.55" />
-              <rect x="3" y="13" width="8" height="8" rx="2.2" fill="currentColor" opacity="0.55" />
-              <rect x="13" y="13" width="8" height="8" rx="2.2" fill="currentColor" />
-            </svg>
+          <span class="brand-logo-wrap">
+            <img src="./assets/logo.jpg" alt="朝八 AI 實戰庫 Logo" class="brand-logo-img" />
           </span>
           <span class="brand-text">
             <strong id="brandName">朝八 AI 實戰庫</strong>
@@ -48,6 +44,21 @@
         </nav>
 
         <div class="topbar-actions">
+          <button
+            id="themeToggleBtn"
+            type="button"
+            class="icon-toggle-btn"
+            aria-label="切換白天或暗夜模式"
+            title="切換白天 / 暗夜模式"
+          >
+            <svg id="iconSun" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true" hidden>
+              <circle cx="10" cy="10" r="3.5"></circle>
+              <path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4" stroke-linecap="round"></path>
+            </svg>
+            <svg id="iconMoon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+              <path d="M16.2 12.6A6.8 6.8 0 0 1 7.4 3.8a6.8 6.8 0 1 0 8.8 8.8Z" stroke-linejoin="round"></path>
+            </svg>
+          </button>
           <div class="lang-switch" title="切換介面語言">
             <svg class="lang-icon" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
               <circle cx="10" cy="10" r="7.5"></circle>
@@ -81,7 +92,7 @@
             <span data-i18n="heroBadge">每日香港時間 08:00 自動更新</span>
           </div>
           <h1 id="heroTitle">
-            每日 3 分鐘，找到職場最實用的 <span class="text-accent">AI 工作流</span>
+            每日 3 分鐘，找到職場最實用的<br /><span class="text-accent">AI 工作流</span>
           </h1>
           <p id="heroSubtitle" class="hero-subtitle">
             每日被AI資訊浸沒，係時候取回自己主動權，呢到係屬於你既AI工具提示資料庫
