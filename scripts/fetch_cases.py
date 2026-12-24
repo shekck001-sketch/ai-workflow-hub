@@ -20,7 +20,7 @@ import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any, Callable, Type, TypeVar
-from urllib.parse import parse_qsl, urlencode, urlsplit, urlunsplit
+from urllib.parse import parse_qsl, urlencode, urljoin, urlsplit, urlunsplit
 
 import feedparser
 import requests
@@ -214,6 +214,105 @@ def extract_entry_snippet(entry: Any) -> str:
     return clean_text(raw, max_len=360)
 
 
+def extract_entry_image(entry: Any) -> str:
+    """從 RSS/Atom 條目抽出文章圖片網址（media_content、enclosure、內文 img）。"""
+    candidates: list[str] = []
+
+    for attr in ("media_content", "media_thumbnail", "enclosures"):
+        items = getattr(entry, attr, None)
+        if isinstance(items, list):
+            for it in items:
+                if not isinstance(it, dict):
+                    continue
+                url = str(it.get("url") or it.get("href") or "").strip()
+                mime = str(it.get("type") or "").lower()
+                if url and (
+                    mime.startswith("image/")
+                    or any(
+                        url.lower().split("?")[0].endswith(ext)
+                        for ext in (".png", ".jpg", ".jpeg", ".webp", ".gif")
+                    )
+                    or attr in ("media_content", "media_thumbnail")
+                ):
+                    candidates.append(url)
+
+    links = getattr(entry, "links", None)
+    if isinstance(links, list):
+        for lk in links:
+            if not isinstance(lk, dict):
+                continue
+            mime = str(lk.get("type") or "").lower()
+            href = str(lk.get("href") or "").strip()
+            if mime.startswith("image/") and href:
+                candidates.append(href)
+
+    raw_html_parts: list[str] = []
+    if getattr(entry, "summary", None):
+        raw_html_parts.append(str(entry.summary))
+    if getattr(entry, "content", None) and isinstance(entry.content, list):
+        raw_html_parts.append(str(entry.content[0].get("value", "")))
+    if raw_html_parts:
+        joined = " ".join(raw_html_parts)
+        for m in re.finditer(r'<img[^>]+src=["\']([^"\']+)["\']', joined, flags=re.IGNORECASE):
+            candidates.append(html.unescape(m.group(1).strip()))
+
+    for url in candidates:
+        lower = url.lower()
+        if lower.startswith(("http://", "https://")) and "1x1" not in lower and "pixel" not in lower:
+            return url
+    return ""
+
+
+def fetch_og_image(url: str) -> str:
+    """輕量抓取原文 HTML 頂部 og:image / twitter:image 作為卡片封面圖，失敗時靜默回傳空字串。"""
+    if not url or not url.lower().startswith(("http://", "https://")):
+        return ""
+    try:
+        resp = requests.get(
+            url,
+            headers={
+                "User-Agent": (
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36"
+                )
+            },
+            timeout=(4, 6),
+            stream=True,
+        )
+        if resp.status_code >= 400:
+            resp.close()
+            return ""
+        chunks: list[bytes] = []
+        total = 0
+        for chunk in resp.iter_content(chunk_size=8192):
+            chunks.append(chunk)
+            total += len(chunk)
+            if total >= 49152:
+                break
+        resp.close()
+        page_html = b"".join(chunks).decode("utf-8", errors="ignore")
+
+        patterns = (
+            r'<meta[^>]+property=["\']og:image(?::secure_url)?["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+property=["\']og:image(?::secure_url)?["\']',
+            r'<meta[^>]+name=["\']twitter:image(?::src)?["\'][^>]+content=["\']([^"\']+)["\']',
+            r'<meta[^>]+content=["\']([^"\']+)["\'][^>]+name=["\']twitter:image(?::src)?["\']',
+        )
+        for pat in patterns:
+            match = re.search(pat, page_html, flags=re.IGNORECASE)
+            if match:
+                img = html.unescape(match.group(1).strip())
+                if img.startswith("//"):
+                    img = "https:" + img
+                elif not img.lower().startswith(("http://", "https://")):
+                    img = urljoin(url, img)
+                if img.lower().startswith(("http://", "https://")):
+                    return img
+    except Exception:
+        return ""
+    return ""
+
+
 def extract_published_date(entry: Any, fallback_date: str) -> str:
     struct_time = getattr(entry, "published_parsed", None) or getattr(
         entry, "updated_parsed", None
@@ -330,6 +429,7 @@ def fetch_candidates(
                     "norm_url": norm_url,
                     "raw_title": raw_title,
                     "snippet": extract_entry_snippet(entry),
+                    "image_url": extract_entry_image(entry),
                     "published_date": extract_published_date(entry, today_hkt),
                 }
             )
@@ -695,6 +795,10 @@ def generate_cards_batch(
                 "我的實際工作內容／資料：\n[貼上你的資料]"
             )
 
+        image_url = candidate.get("image_url", "").strip()
+        if not image_url:
+            image_url = fetch_og_image(candidate["source_url"])
+
         card = {
             "id": candidate["id"],
             "title": title_text,
@@ -703,6 +807,7 @@ def generate_cards_batch(
             "pain_point": pain_text,
             "steps": normalize_steps(item.steps),
             "prompt": prompt_text,
+            "image_url": image_url,
             "source_url": candidate["source_url"],
             "source_name": candidate["source_name"],
             "published_date": candidate["published_date"],

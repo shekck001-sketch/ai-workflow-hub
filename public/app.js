@@ -22,11 +22,21 @@
     自動化串接: "cat-automation",
   };
 
+  const POSTER_THEME_MAP = {
+    文書與會議: { cls: "poster-writing", icon: "doc", label: "DOCS & MEETINGS" },
+    內容與營銷: { cls: "poster-marketing", icon: "spark", label: "CONTENT & GROWTH" },
+    數據與報表: { cls: "poster-data", icon: "chart", label: "DATA & REPORTS" },
+    客戶與營運: { cls: "poster-ops", icon: "shield", label: "OPS & SUPPORT" },
+    個人效率: { cls: "poster-personal", icon: "bolt", label: "PRODUCTIVITY" },
+    自動化串接: { cls: "poster-automation", icon: "nodes", label: "AUTOMATION FLOW" },
+  };
+
   const state = {
     allCases: [],
     selectedCategory: "全部",
     searchQuery: "",
     modalPlan: "free",
+    activeDetailItem: null,
   };
 
   const elements = {
@@ -58,6 +68,20 @@
     modalRoleSelect: document.getElementById("modalRoleSelect"),
     modalSubmitBtn: document.getElementById("modalSubmitBtn"),
     modalSubscribeMsg: document.getElementById("modalSubscribeMsg"),
+    caseDetailModal: document.getElementById("caseDetailModal"),
+    closeDetailBtn: document.getElementById("closeDetailBtn"),
+    detailCover: document.getElementById("detailCover"),
+    detailCategory: document.getElementById("detailCategory"),
+    detailSourceDate: document.getElementById("detailSourceDate"),
+    detailTitle: document.getElementById("detailTitle"),
+    detailAudience: document.getElementById("detailAudience"),
+    detailPainPoint: document.getElementById("detailPainPoint"),
+    detailSteps: document.getElementById("detailSteps"),
+    detailPrompt: document.getElementById("detailPrompt"),
+    detailCopyPromptBtn: document.getElementById("detailCopyPromptBtn"),
+    detailSourceLink: document.getElementById("detailSourceLink"),
+    detailShareBtn: document.getElementById("detailShareBtn"),
+    detailSubscribeBtn: document.getElementById("detailSubscribeBtn"),
   };
 
   function safeHttpUrl(url) {
@@ -413,63 +437,150 @@
     return ok;
   }
 
-  function createCardElement(item) {
-    const article = document.createElement("article");
-    article.className = "case-card";
-    if (item.id) {
-      article.id = `card-${item.id}`;
+  function hashString(str) {
+    let h = 0;
+    const s = String(str || "");
+    for (let i = 0; i < s.length; i++) {
+      h = (h * 31 + s.charCodeAt(i)) >>> 0;
+    }
+    return h;
+  }
+
+  function getCoverRatioClass(item, hasImage) {
+    const h = hashString(item.id || item.title);
+    if (hasImage) {
+      const imgRatios = ["ratio-wide", "ratio-editorial", "ratio-tall"];
+      return imgRatios[h % imgRatios.length];
+    }
+    const posterRatios = ["ratio-poster", "ratio-tall", "ratio-editorial"];
+    return posterRatios[h % posterRatios.length];
+  }
+
+  function getPainClampClass(item) {
+    const h = hashString(item.id || item.title);
+    const clamps = ["clamp-2", "", "clamp-4"];
+    return clamps[h % clamps.length];
+  }
+
+  function createPosterSvg(iconType) {
+    const svgNS = "http://www.w3.org/2000/svg";
+    const svg = document.createElementNS(svgNS, "svg");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "1.9");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    const addPath = (d) => {
+      const p = document.createElementNS(svgNS, "path");
+      p.setAttribute("d", d);
+      svg.appendChild(p);
+    };
+
+    if (iconType === "doc") {
+      addPath("M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z");
+      addPath("M14 3v5h5M9 13h6M9 17h4");
+    } else if (iconType === "spark") {
+      addPath("M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3z");
+      addPath("M19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8L19 16z");
+    } else if (iconType === "chart") {
+      addPath("M4 19h16M7 16v-5M12 16V7M17 16v-3");
+    } else if (iconType === "shield") {
+      addPath("M12 3l7 3v5c0 5-3.2 8.4-7 10-3.8-1.6-7-5-7-10V6l7-3z");
+      addPath("M9.5 12l1.8 1.8 3.4-3.6");
+    } else if (iconType === "nodes") {
+      addPath("M6 7h4v4H6zM14 4h4v4h-4zM14 14h4v4h-4z");
+      addPath("M10 9h4M10 10l4 5");
+    } else {
+      addPath("M13 2L4 14h7l-1 8 9-12h-7l1-8z");
+    }
+    return svg;
+  }
+
+  function buildPosterElement(item, isDetail = false) {
+    const theme = POSTER_THEME_MAP[item.category] || POSTER_THEME_MAP["個人效率"];
+    const poster = document.createElement("div");
+    poster.className = `pin-poster ${theme.cls}`;
+
+    const iconWrap = document.createElement("div");
+    iconWrap.className = "pin-poster-icon";
+    iconWrap.appendChild(createPosterSvg(theme.icon));
+
+    const kicker = document.createElement("span");
+    kicker.className = "pin-poster-kicker";
+    kicker.textContent = item.source_name ? `${item.source_name} · ${theme.label}` : theme.label;
+
+    poster.append(iconWrap, kicker);
+
+    if (!isDetail) {
+      const posterTitle = document.createElement("div");
+      posterTitle.className = "pin-poster-title";
+      posterTitle.textContent = item.title || "AI 工作流案例";
+      poster.appendChild(posterTitle);
     }
 
-    // Top meta row
-    const topMeta = document.createElement("div");
-    topMeta.className = "card-top-meta";
+    return poster;
+  }
 
+  function populateCover(container, item, isDetail = false) {
+    container.innerHTML = "";
+    const imgUrl = safeHttpUrl(item.image_url);
+    if (imgUrl) {
+      const img = document.createElement("img");
+      img.src = imgUrl;
+      img.alt = item.title || "AI 工作流封面圖";
+      if (!isDetail) {
+        img.loading = "lazy";
+      }
+      img.referrerPolicy = "no-referrer";
+      img.addEventListener("error", () => {
+        container.innerHTML = "";
+        container.appendChild(buildPosterElement(item, isDetail));
+        if (!isDetail) {
+          const badge = createCoverCategoryBadge(item);
+          container.appendChild(badge);
+        }
+      });
+      container.appendChild(img);
+    } else {
+      container.appendChild(buildPosterElement(item, isDetail));
+    }
+
+    if (!isDetail) {
+      container.appendChild(createCoverCategoryBadge(item));
+    }
+  }
+
+  function createCoverCategoryBadge(item) {
     const badge = document.createElement("span");
     const catClass = CATEGORY_CLASS_MAP[item.category] || "cat-personal";
-    badge.className = `category-badge ${catClass}`;
+    badge.className = `category-badge pin-cover-badge ${catClass}`;
     badge.textContent = item.category || "個人效率";
+    return badge;
+  }
 
-    const sourceDate = document.createElement("span");
-    sourceDate.className = "source-date";
-    const metaPieces = [item.source_name, item.added_date].filter(Boolean);
-    sourceDate.textContent = metaPieces.join(" · ");
+  function openDetailModal(item) {
+    state.activeDetailItem = item;
+    populateCover(elements.detailCover, item, true);
 
-    topMeta.append(badge, sourceDate);
+    const catClass = CATEGORY_CLASS_MAP[item.category] || "cat-personal";
+    elements.detailCategory.className = `category-badge ${catClass}`;
+    elements.detailCategory.textContent = item.category || "個人效率";
 
-    // Title
-    const title = document.createElement("h2");
-    title.className = "card-title";
-    title.textContent = item.title || "未命名工作流";
+    const metaPieces = [
+      item.source_name,
+      item.added_date ? `收錄：${item.added_date}` : "",
+      item.published_date ? `發佈：${item.published_date}` : "",
+    ].filter(Boolean);
+    elements.detailSourceDate.textContent = metaPieces.join(" · ");
 
-    // Audience
-    const audienceRow = document.createElement("div");
-    audienceRow.className = "audience-row";
-    const audienceTag = document.createElement("span");
-    audienceTag.className = "section-tag";
-    audienceTag.textContent = "適合對象";
-    const audienceText = document.createElement("span");
-    audienceText.textContent = item.audience || "一般職場人士";
-    audienceRow.append(audienceTag, audienceText);
+    elements.detailTitle.textContent = item.title || "未命名工作流";
+    elements.detailAudience.textContent = item.audience || "一般職場人士";
+    elements.detailPainPoint.textContent = item.pain_point || "提升日常工作處理速度。";
 
-    // Pain point
-    const painBox = document.createElement("div");
-    painBox.className = "pain-box";
-    const painLabel = document.createElement("strong");
-    painLabel.textContent = "解決痛點：";
-    const painText = document.createTextNode(
-      item.pain_point || "提升日常工作處理速度。"
-    );
-    painBox.append(painLabel, painText);
-
-    // 3 steps
-    const stepsSection = document.createElement("div");
-    stepsSection.className = "steps-section";
-    const stepsHeading = document.createElement("div");
-    stepsHeading.className = "steps-heading";
-    stepsHeading.textContent = "3 步做法";
-    const stepsList = document.createElement("ol");
-    stepsList.className = "steps-list";
-
+    elements.detailSteps.innerHTML = "";
     const steps = Array.isArray(item.steps) ? item.steps.slice(0, 3) : [];
     steps.forEach((stepText, idx) => {
       const li = document.createElement("li");
@@ -480,108 +591,117 @@
       const text = document.createElement("span");
       text.textContent = String(stepText || "");
       li.append(num, text);
-      stepsList.appendChild(li);
-    });
-    stepsSection.append(stepsHeading, stepsList);
-
-    // Prompt block with copy button
-    const promptBox = document.createElement("div");
-    promptBox.className = "prompt-box";
-
-    const promptHeader = document.createElement("div");
-    promptHeader.className = "prompt-header";
-
-    const promptLabel = document.createElement("span");
-    promptLabel.className = "prompt-label";
-    promptLabel.textContent = "可直接複製 Prompt";
-
-    const copyBtn = document.createElement("button");
-    copyBtn.type = "button";
-    copyBtn.className = "copy-btn";
-    copyBtn.textContent = "一鍵複製 Prompt";
-
-    let resetTimer = null;
-    copyBtn.addEventListener("click", async () => {
-      const ok = await copyToClipboard(String(item.prompt || ""));
-      if (resetTimer) clearTimeout(resetTimer);
-      if (ok) {
-        copyBtn.textContent = "已複製 ✓";
-        copyBtn.classList.add("copied");
-      } else {
-        copyBtn.textContent = "請手動複製";
-      }
-      resetTimer = setTimeout(() => {
-        copyBtn.textContent = "一鍵複製 Prompt";
-        copyBtn.classList.remove("copied");
-      }, 2000);
+      elements.detailSteps.appendChild(li);
     });
 
-    promptHeader.append(promptLabel, copyBtn);
-
-    const promptPre = document.createElement("pre");
-    promptPre.className = "prompt-content";
-    promptPre.textContent = String(item.prompt || "");
-
-    promptBox.append(promptHeader, promptPre);
-
-    // Footer with validated external link + deep-link share button
-    const footer = document.createElement("div");
-    footer.className = "card-footer";
-
-    const actions = document.createElement("div");
-    actions.className = "card-actions";
+    elements.detailPrompt.textContent = String(item.prompt || "");
+    elements.detailCopyPromptBtn.textContent = "一鍵複製 Prompt";
+    elements.detailCopyPromptBtn.classList.remove("copied");
+    elements.detailShareBtn.textContent = "複製卡片連結";
+    elements.detailShareBtn.classList.remove("copied");
 
     const safeUrl = safeHttpUrl(item.source_url);
     if (safeUrl) {
-      const link = document.createElement("a");
-      link.className = "source-link";
-      link.href = safeUrl;
-      link.target = "_blank";
-      link.rel = "noopener noreferrer";
-      link.textContent = "閱讀原文 ↗";
-      actions.appendChild(link);
+      elements.detailSourceLink.href = safeUrl;
+      elements.detailSourceLink.hidden = false;
     } else {
-      const span = document.createElement("span");
-      span.className = "pub-date";
-      span.textContent = item.source_name || "公開來源";
-      actions.appendChild(span);
+      elements.detailSourceLink.hidden = true;
     }
 
+    elements.caseDetailModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    elements.closeDetailBtn.focus();
+  }
+
+  function closeDetailModal() {
+    elements.caseDetailModal.hidden = true;
+    state.activeDetailItem = null;
+    if (elements.subscribeModal.hidden) {
+      document.body.style.overflow = "";
+    }
+  }
+
+  function createCardElement(item) {
+    const article = document.createElement("article");
+    article.className = "pin-card";
+    article.tabIndex = 0;
+    article.setAttribute("role", "button");
+    article.setAttribute("aria-label", `打開詳情：${item.title || "AI 工作流"}`);
     if (item.id) {
-      const shareBtn = document.createElement("button");
-      shareBtn.type = "button";
-      shareBtn.className = "share-btn";
-      shareBtn.textContent = "複製連結";
-      let shareTimer = null;
-      shareBtn.addEventListener("click", async () => {
-        const deepLink = `${window.location.origin}${window.location.pathname}#card-${item.id}`;
-        const ok = await copyToClipboard(deepLink);
-        if (shareTimer) clearTimeout(shareTimer);
-        shareBtn.textContent = ok ? "已複製連結 ✓" : "複製失敗";
-        shareBtn.classList.toggle("copied", ok);
-        shareTimer = setTimeout(() => {
-          shareBtn.textContent = "複製連結";
-          shareBtn.classList.remove("copied");
-        }, 2000);
-      });
-      actions.appendChild(shareBtn);
+      article.id = `card-${item.id}`;
     }
 
-    const pubDate = document.createElement("span");
-    pubDate.className = "pub-date";
-    pubDate.textContent = item.published_date ? `發佈：${item.published_date}` : "";
+    const hasImage = Boolean(safeHttpUrl(item.image_url));
+    const cover = document.createElement("div");
+    cover.className = `pin-cover ${getCoverRatioClass(item, hasImage)}`;
+    populateCover(cover, item, false);
 
-    footer.append(actions, pubDate);
+    const body = document.createElement("div");
+    body.className = "pin-body";
 
-    article.append(
-      topMeta,
-      title,
-      audienceRow,
-      painBox,
-      stepsSection,
-      promptBox,
-      footer
-    );
+    const metaLine = document.createElement("div");
+    metaLine.className = "pin-meta-line";
+    const srcSpan = document.createElement("span");
+    srcSpan.textContent = item.source_name || "公開來源";
+    const dateSpan = document.createElement("span");
+    dateSpan.textContent = item.added_date || item.published_date || "";
+    metaLine.append(srcSpan, dateSpan);
+
+    const title = document.createElement("h2");
+    title.className = "pin-title";
+    title.textContent = item.title || "未命名工作流";
+
+    const audience = document.createElement("div");
+    audience.className = "pin-audience";
+    const audienceTag = document.createElement("span");
+    audienceTag.className = "section-tag";
+    audienceTag.textContent = "適合";
+    const audienceText = document.createElement("span");
+    audienceText.textContent = item.audience || "一般職場人士";
+    audience.append(audienceTag, audienceText);
+
+    const pain = document.createElement("p");
+    const clampClass = getPainClampClass(item);
+    pain.className = clampClass ? `pin-pain ${clampClass}` : "pin-pain";
+    pain.textContent = item.pain_point || "減少重複人手處理，提升日常工作效率。";
+
+    const footer = document.createElement("div");
+    footer.className = "pin-footer";
+
+    const openHint = document.createElement("span");
+    openHint.className = "pin-open-hint";
+    openHint.textContent = "睇 3 步詳情 →";
+
+    const quickCopyBtn = document.createElement("button");
+    quickCopyBtn.type = "button";
+    quickCopyBtn.className = "pin-quick-copy";
+    quickCopyBtn.textContent = "複製 Prompt";
+
+    let copyTimer = null;
+    quickCopyBtn.addEventListener("click", async (event) => {
+      event.stopPropagation();
+      const ok = await copyToClipboard(String(item.prompt || ""));
+      if (copyTimer) clearTimeout(copyTimer);
+      quickCopyBtn.textContent = ok ? "已複製 ✓" : "複製失敗";
+      quickCopyBtn.classList.toggle("copied", ok);
+      copyTimer = setTimeout(() => {
+        quickCopyBtn.textContent = "複製 Prompt";
+        quickCopyBtn.classList.remove("copied");
+      }, 1800);
+    });
+
+    footer.append(openHint, quickCopyBtn);
+    body.append(metaLine, title, audience, pain, footer);
+    article.append(cover, body);
+
+    article.addEventListener("click", () => openDetailModal(item));
+    article.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        openDetailModal(item);
+      }
+    });
+
     return article;
   }
 
@@ -644,12 +764,18 @@
   function handleDeepLinkScroll() {
     const hash = window.location.hash || "";
     if (!hash.startsWith("#card-")) return;
+    const cardId = hash.slice(6);
+    const matched = state.allCases.find((c) => c.id === cardId);
     const target = document.getElementById(hash.slice(1));
-    if (!target) return;
-    setTimeout(() => {
-      target.scrollIntoView({ behavior: "smooth", block: "center" });
-      target.classList.add("card-highlight");
-    }, 120);
+    if (target) {
+      setTimeout(() => {
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.add("card-highlight");
+      }, 120);
+    }
+    if (matched) {
+      setTimeout(() => openDetailModal(matched), 260);
+    }
   }
 
   function bindEvents() {
@@ -689,9 +815,55 @@
         closeSubscribeModal();
       }
     });
+
+    elements.closeDetailBtn.addEventListener("click", closeDetailModal);
+    elements.caseDetailModal.addEventListener("click", (event) => {
+      if (event.target === elements.caseDetailModal) {
+        closeDetailModal();
+      }
+    });
+
+    let detailCopyTimer = null;
+    elements.detailCopyPromptBtn.addEventListener("click", async () => {
+      const item = state.activeDetailItem;
+      if (!item) return;
+      const ok = await copyToClipboard(String(item.prompt || ""));
+      if (detailCopyTimer) clearTimeout(detailCopyTimer);
+      elements.detailCopyPromptBtn.textContent = ok ? "已複製 ✓" : "請手動複製";
+      elements.detailCopyPromptBtn.classList.toggle("copied", ok);
+      detailCopyTimer = setTimeout(() => {
+        elements.detailCopyPromptBtn.textContent = "一鍵複製 Prompt";
+        elements.detailCopyPromptBtn.classList.remove("copied");
+      }, 2000);
+    });
+
+    let detailShareTimer = null;
+    elements.detailShareBtn.addEventListener("click", async () => {
+      const item = state.activeDetailItem;
+      if (!item || !item.id) return;
+      const deepLink = `${window.location.origin}${window.location.pathname}#card-${item.id}`;
+      const ok = await copyToClipboard(deepLink);
+      if (detailShareTimer) clearTimeout(detailShareTimer);
+      elements.detailShareBtn.textContent = ok ? "已複製連結 ✓" : "複製失敗";
+      elements.detailShareBtn.classList.toggle("copied", ok);
+      detailShareTimer = setTimeout(() => {
+        elements.detailShareBtn.textContent = "複製卡片連結";
+        elements.detailShareBtn.classList.remove("copied");
+      }, 2000);
+    });
+
+    elements.detailSubscribeBtn.addEventListener("click", () => {
+      closeDetailModal();
+      openSubscribeModal("free");
+    });
+
     document.addEventListener("keydown", (event) => {
-      if (event.key === "Escape" && !elements.subscribeModal.hidden) {
-        closeSubscribeModal();
+      if (event.key === "Escape") {
+        if (!elements.subscribeModal.hidden) {
+          closeSubscribeModal();
+        } else if (!elements.caseDetailModal.hidden) {
+          closeDetailModal();
+        }
       }
     });
 

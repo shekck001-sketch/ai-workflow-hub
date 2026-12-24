@@ -135,7 +135,7 @@
 
     <main class="container main-content">
       <div id="statusMessage" class="status-box" role="status" hidden></div>
-      <section id="cardsGrid" class="cards-grid" aria-label="AI 應用案例列表"></section>
+      <section id="cardsGrid" class="masonry-grid" aria-label="AI 應用案例瀑布流"></section>
     </main>
 
     <!-- Free vs Paid Pricing Section -->
@@ -244,6 +244,83 @@
         </div>
       </div>
     </footer>
+
+    <!-- Pinterest Detail Lightbox Modal -->
+    <div
+      id="caseDetailModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="detailTitle"
+      hidden
+    >
+      <div class="detail-dialog">
+        <button id="closeDetailBtn" type="button" class="detail-close" aria-label="關閉詳情視窗">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round"></path>
+          </svg>
+        </button>
+
+        <div id="detailCover" class="detail-cover"></div>
+
+        <div class="detail-body">
+          <div class="card-top-meta">
+            <span id="detailCategory" class="category-badge cat-personal">分類</span>
+            <span id="detailSourceDate" class="source-date"></span>
+          </div>
+
+          <h2 id="detailTitle" class="detail-title"></h2>
+
+          <div class="audience-row">
+            <span class="section-tag">適合對象</span>
+            <span id="detailAudience"></span>
+          </div>
+
+          <div class="pain-box">
+            <strong>解決痛點：</strong><span id="detailPainPoint"></span>
+          </div>
+
+          <div class="steps-section">
+            <div class="steps-heading">3 步做法</div>
+            <ol id="detailSteps" class="steps-list"></ol>
+          </div>
+
+          <div class="prompt-box">
+            <div class="prompt-header">
+              <span class="prompt-label">可直接複製 Prompt</span>
+              <button id="detailCopyPromptBtn" type="button" class="copy-btn">
+                一鍵複製 Prompt
+              </button>
+            </div>
+            <pre id="detailPrompt" class="prompt-content"></pre>
+          </div>
+
+          <div class="detail-footer">
+            <div class="card-actions">
+              <a
+                id="detailSourceLink"
+                class="source-link"
+                href="#"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                閱讀原文 ↗
+              </a>
+              <button id="detailShareBtn" type="button" class="share-btn">
+                複製卡片連結
+              </button>
+            </div>
+            <button
+              id="detailSubscribeBtn"
+              type="button"
+              class="btn btn-outline btn-sm"
+            >
+              免費訂閱每週精選
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
 
     <!-- Email Subscription Modal -->
     <div
