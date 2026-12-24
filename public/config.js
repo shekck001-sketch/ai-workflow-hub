@@ -13,8 +13,8 @@ window.SITE_CONFIG = {
   //   "redirect"  → 另開新分頁前往 Beehiiv / Substack 訂閱頁
   // endpoint 留空時，網站會先用本機示範模式儲存，方便你隨時先展示俾人睇。
   subscribe: {
-    mode: "formspree",
-    endpoint: "", // 例如："https://formspree.io/f/xxxxxxx" 或 "https://yourname.beehiiv.com/subscribe"
+    mode: "redirect",
+    endpoint: "https://s-newsletter-96fb7c.beehiiv.com/subscribe",
   },
 
   // Pro 付費訂閱方案設定
