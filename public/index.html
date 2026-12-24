@@ -70,15 +70,6 @@
               <option value="en">EN</option>
             </select>
           </div>
-          <button
-            id="navSubscribeBtn"
-            type="button"
-            class="btn btn-primary btn-sm"
-            data-open-subscribe="free"
-            data-i18n="navSubscribe"
-          >
-            免費 Email 訂閱
-          </button>
         </div>
       </div>
     </header>
@@ -98,14 +89,26 @@
             每日被AI資訊浸沒，係時候取回自己主動權，呢到係屬於你既AI工具提示資料庫
           </p>
 
+          <div class="hero-cta-wrap">
+            <button
+              id="heroSubscribeBtn"
+              type="button"
+              class="btn btn-primary hero-primary-cta"
+              data-open-subscribe="free"
+              data-i18n="navSubscribe"
+            >
+              免費 Email 訂閱
+            </button>
+          </div>
+
           <form id="heroSearchForm" class="hero-search-form" role="search">
-            <div class="google-search-box">
+            <div class="secondary-search-box">
               <svg
                 class="search-icon"
                 viewBox="0 0 20 20"
                 fill="none"
                 stroke="currentColor"
-                stroke-width="1.9"
+                stroke-width="1.8"
                 aria-hidden="true"
               >
                 <circle cx="9" cy="9" r="6"></circle>
@@ -141,9 +144,6 @@
       </div>
     </section>
 
-    <!-- Native Editorial Sponsor / Affiliate Slot -->
-    <section id="sponsorSlot" class="container sponsor-wrapper" aria-label="精選夥伴資訊" hidden></section>
-
     <!-- Slim Sticky Category Filter Bar -->
     <div id="directory" class="toolbar-sticky">
       <div class="container toolbar-filter-row">
@@ -159,9 +159,20 @@
     </div>
 
     <main class="container main-content">
+      <button
+        id="mobileFilterToggle"
+        type="button"
+        class="mobile-filter-toggle"
+        aria-expanded="false"
+        aria-controls="filterSidebar"
+      >
+        <span data-i18n="filterHeading">篩選與標籤</span>
+        <span class="mobile-filter-chevron" aria-hidden="true">▾</span>
+      </button>
+
       <div class="directory-layout">
         <!-- Left Sticky Filter Sidebar -->
-        <aside class="filter-sidebar" aria-label="側邊篩選欄">
+        <aside id="filterSidebar" class="filter-sidebar" aria-label="側邊篩選欄">
           <div class="sidebar-header">
             <span class="sidebar-title" data-i18n="filterHeading">篩選</span>
             <button id="sidebarResetBtn" type="button" class="sidebar-reset-btn" data-i18n="resetFilters" hidden>
@@ -221,13 +232,16 @@
           </div>
         </aside>
 
-        <!-- Right Pinterest Masonry Feed -->
+        <!-- Right Uniform Cards Grid -->
         <div class="directory-feed">
           <div id="statusMessage" class="status-box" role="status" hidden></div>
-          <section id="cardsGrid" class="masonry-grid" aria-label="AI 應用案例瀑布流"></section>
+          <section id="cardsGrid" class="cards-grid" aria-label="AI 應用案例列表"></section>
         </div>
       </div>
     </main>
+
+    <!-- Native Editorial Sponsor / Affiliate Slot (Below Directory) -->
+    <section id="sponsorSlot" class="container sponsor-wrapper" aria-label="精選夥伴資訊" hidden></section>
 
     <!-- Free vs Paid Pricing Section -->
     <section id="pricing" class="pricing-section" aria-labelledby="pricingTitle">
@@ -483,6 +497,11 @@
           <p id="modalSubscribeMsg" class="form-feedback" aria-live="polite" hidden></p>
         </form>
       </div>
+    </div>
+
+    <!-- Toast Feedback -->
+    <div id="copyToast" class="copy-toast" role="status" aria-live="polite" hidden>
+      已複製 ✓
     </div>
 
     <script src="./config.js" defer></script>

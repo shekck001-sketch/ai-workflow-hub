@@ -210,6 +210,9 @@
     tagList: document.getElementById("tagList"),
     activeTagBadge: document.getElementById("activeTagBadge"),
     sidebarResetBtn: document.getElementById("sidebarResetBtn"),
+    mobileFilterToggle: document.getElementById("mobileFilterToggle"),
+    filterSidebar: document.getElementById("filterSidebar"),
+    copyToast: document.getElementById("copyToast"),
     cardsGrid: document.getElementById("cardsGrid"),
     statusMessage: document.getElementById("statusMessage"),
     heroSearchForm: document.getElementById("heroSearchForm"),
@@ -779,8 +782,11 @@
     for (const label of orderedLabels) {
       const btn = document.createElement("button");
       btn.type = "button";
+      const pillTone = CATEGORY_CLASS_MAP[label]
+        ? ` pill-${CATEGORY_CLASS_MAP[label].replace("cat-", "")}`
+        : "";
       btn.className =
-        "filter-pill" + (state.selectedCategory === label ? " active" : "");
+        "filter-pill" + pillTone + (state.selectedCategory === label ? " active" : "");
       btn.setAttribute(
         "aria-pressed",
         state.selectedCategory === label ? "true" : "false"
@@ -941,8 +947,7 @@
         container.innerHTML = "";
         container.appendChild(buildPosterElement(item, isDetail));
         if (!isDetail) {
-          const badge = createCoverCategoryBadge(item);
-          container.appendChild(badge);
+          container.appendChild(createCoverAudienceBadge(item));
         }
       });
       container.appendChild(img);
@@ -951,15 +956,27 @@
     }
 
     if (!isDetail) {
-      container.appendChild(createCoverCategoryBadge(item));
+      container.appendChild(createCoverAudienceBadge(item));
     }
   }
 
-  function createCoverCategoryBadge(item) {
+  let toastTimer = null;
+  function showCopyToast(message) {
+    if (!elements.copyToast) return;
+    elements.copyToast.textContent = message || t("copied");
+    elements.copyToast.hidden = false;
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+      elements.copyToast.hidden = true;
+    }, 1500);
+  }
+
+  function createCoverAudienceBadge(item) {
     const badge = document.createElement("span");
     const catClass = CATEGORY_CLASS_MAP[item.category] || "cat-personal";
     badge.className = `category-badge pin-cover-badge ${catClass}`;
-    badge.textContent = item.category || "個人效率";
+    const shortAudience = String(item.audience || "職場人士").split(/[、,，/／]/)[0].trim();
+    badge.textContent = `適合：${shortAudience}`;
     return badge;
   }
 
@@ -1033,9 +1050,8 @@
       article.id = `card-${item.id}`;
     }
 
-    const hasImage = Boolean(safeHttpUrl(item.image_url));
     const cover = document.createElement("div");
-    cover.className = `pin-cover ${getCoverRatioClass(item, hasImage)}`;
+    cover.className = "pin-cover";
     populateCover(cover, item, false);
 
     const body = document.createElement("div");
@@ -1044,7 +1060,7 @@
     const metaLine = document.createElement("div");
     metaLine.className = "pin-meta-line";
     const srcSpan = document.createElement("span");
-    srcSpan.textContent = item.source_name || "公開來源";
+    srcSpan.textContent = `${translateCategory(item.category || "個人效率")} · ${item.source_name || "公開來源"}`;
     const dateSpan = document.createElement("span");
     dateSpan.textContent = item.added_date || item.published_date || "";
     metaLine.append(srcSpan, dateSpan);
@@ -1053,18 +1069,8 @@
     title.className = "pin-title";
     title.textContent = item.title || "未命名工作流";
 
-    const audience = document.createElement("div");
-    audience.className = "pin-audience";
-    const audienceTag = document.createElement("span");
-    audienceTag.className = "section-tag";
-    audienceTag.textContent = "適合";
-    const audienceText = document.createElement("span");
-    audienceText.textContent = item.audience || "一般職場人士";
-    audience.append(audienceTag, audienceText);
-
     const pain = document.createElement("p");
-    const clampClass = getPainClampClass(item);
-    pain.className = clampClass ? `pin-pain ${clampClass}` : "pin-pain";
+    pain.className = "pin-pain";
     pain.textContent = item.pain_point || "減少重複人手處理，提升日常工作效率。";
 
     const tagsWrap = document.createElement("div");
@@ -1086,9 +1092,14 @@
     const footer = document.createElement("div");
     footer.className = "pin-footer";
 
-    const openHint = document.createElement("span");
-    openHint.className = "pin-open-hint";
-    openHint.textContent = t("openDetail");
+    const detailBtn = document.createElement("button");
+    detailBtn.type = "button";
+    detailBtn.className = "pin-detail-btn";
+    detailBtn.textContent = t("openDetail").replace(" →", "");
+    detailBtn.addEventListener("click", (event) => {
+      event.stopPropagation();
+      openDetailModal(item);
+    });
 
     const quickCopyBtn = document.createElement("button");
     quickCopyBtn.type = "button";
@@ -1102,14 +1113,15 @@
       if (copyTimer) clearTimeout(copyTimer);
       quickCopyBtn.textContent = ok ? t("copied") : "複製失敗";
       quickCopyBtn.classList.toggle("copied", ok);
+      if (ok) showCopyToast(t("copied"));
       copyTimer = setTimeout(() => {
         quickCopyBtn.textContent = t("copyPrompt");
         quickCopyBtn.classList.remove("copied");
-      }, 1800);
+      }, 1500);
     });
 
-    footer.append(openHint, quickCopyBtn);
-    body.append(metaLine, title, audience, pain, tagsWrap, footer);
+    footer.append(detailBtn, quickCopyBtn);
+    body.append(metaLine, title, pain, tagsWrap, footer);
     article.append(cover, body);
 
     article.addEventListener("click", () => openDetailModal(item));
@@ -1259,6 +1271,13 @@
       });
     }
 
+    if (elements.mobileFilterToggle && elements.filterSidebar) {
+      elements.mobileFilterToggle.addEventListener("click", () => {
+        const open = elements.filterSidebar.classList.toggle("is-open");
+        elements.mobileFilterToggle.setAttribute("aria-expanded", String(open));
+      });
+    }
+
     document.querySelectorAll("[data-open-subscribe]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const plan = btn.getAttribute("data-open-subscribe") || "free";
@@ -1299,10 +1318,11 @@
       if (detailCopyTimer) clearTimeout(detailCopyTimer);
       elements.detailCopyPromptBtn.textContent = ok ? "已複製 ✓" : "請手動複製";
       elements.detailCopyPromptBtn.classList.toggle("copied", ok);
+      if (ok) showCopyToast(t("copied"));
       detailCopyTimer = setTimeout(() => {
         elements.detailCopyPromptBtn.textContent = "一鍵複製 Prompt";
         elements.detailCopyPromptBtn.classList.remove("copied");
-      }, 2000);
+      }, 1500);
     });
 
     let detailShareTimer = null;
