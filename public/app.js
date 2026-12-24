@@ -3,6 +3,146 @@
 
   const CONFIG = window.SITE_CONFIG || {};
   const SUBSCRIBERS_KEY = "hk_ai_workflow_subscribers_v1";
+  const LANG_KEY = "hk_ai_workflow_lang_v1";
+
+  const I18N = {
+    "zh-HK": {
+      navDirectory: "實戰目錄",
+      navPricing: "訂閱方案",
+      navSponsor: "贊助與合作",
+      navSubscribe: "免費 Email 訂閱",
+      heroBadge: "每日香港時間 08:00 自動更新",
+      heroTitlePrefix: "每日 3 分鐘，找到職場最實用的 ",
+      heroTitleAccent: "AI 工作流",
+      heroSubtitle: "每日被AI資訊浸沒，係時候取回自己主動權，呢到係屬於你既AI工具提示資料庫",
+      searchPlaceholder: "搜尋 AI 工作流、適合對象、痛點或 Prompt 關鍵字…",
+      sidebarSearchPlaceholder: "搜尋提示詞或關鍵字…",
+      tagSearchPlaceholder: "搜尋標籤…",
+      filterHeading: "篩選",
+      resetFilters: "重設",
+      labelSearch: "搜尋",
+      labelCategory: "分類",
+      labelSource: "來源",
+      labelSort: "排序方式",
+      labelTags: "標籤",
+      sortNewest: "最新收錄",
+      sortOldest: "最早收錄",
+      sortTitle: "依標題排序",
+      allLabel: "全部",
+      openDetail: "睇 3 步詳情 →",
+      copyPrompt: "複製 Prompt",
+      copied: "已複製 ✓",
+      noTagsMatch: "搵唔到符合嘅標籤",
+      emptyTitle: "搵唔到符合條件嘅案例",
+      emptyDesc: "試吓轉另一個關鍵字、標籤或者撳返「重設篩選」睇晒全部工作流卡片。",
+      resetAllBtn: "重設篩選",
+      catMap: {
+        全部: "全部",
+        文書與會議: "文書與會議",
+        內容與營銷: "內容與營銷",
+        數據與報表: "數據與報表",
+        客戶與營運: "客戶與營運",
+        個人效率: "個人效率",
+        自動化串接: "自動化串接",
+      },
+    },
+    "zh-CN": {
+      navDirectory: "实战目录",
+      navPricing: "订阅方案",
+      navSponsor: "赞助与合作",
+      navSubscribe: "免费 Email 订阅",
+      heroBadge: "每日香港时间 08:00 自动更新",
+      heroTitlePrefix: "每日 3 分钟，找到职场最实用的 ",
+      heroTitleAccent: "AI 工作流",
+      heroSubtitle: "每天被 AI 信息淹没，是时候拿回主动权，这里是属于你的 AI 工具提示词数据库",
+      searchPlaceholder: "搜索 AI 工作流、适用人群、痛点或 Prompt 关键词…",
+      sidebarSearchPlaceholder: "搜索提示词或关键词…",
+      tagSearchPlaceholder: "搜索标签…",
+      filterHeading: "筛选",
+      resetFilters: "重置",
+      labelSearch: "搜索",
+      labelCategory: "分类",
+      labelSource: "来源",
+      labelSort: "排序方式",
+      labelTags: "标签",
+      sortNewest: "最新收录",
+      sortOldest: "最早收录",
+      sortTitle: "按标题排序",
+      allLabel: "全部",
+      openDetail: "看 3 步详情 →",
+      copyPrompt: "复制 Prompt",
+      copied: "已复制 ✓",
+      noTagsMatch: "找不到匹配的标签",
+      emptyTitle: "找不到符合条件的案例",
+      emptyDesc: "试试换一个关键词、标签，或点击「重置筛选」查看全部工作流卡片。",
+      resetAllBtn: "重置筛选",
+      catMap: {
+        全部: "全部",
+        文書與會議: "文书与会议",
+        內容與營銷: "内容与营销",
+        數據與報表: "数据与报表",
+        客戶與營運: "客户与运营",
+        個人效率: "个人效率",
+        自動化串接: "自动化串接",
+      },
+    },
+    en: {
+      navDirectory: "Directory",
+      navPricing: "Pricing",
+      navSponsor: "Sponsor & B2B",
+      navSubscribe: "Free Newsletter",
+      heroBadge: "Auto-updated daily at 08:00 HKT",
+      heroTitlePrefix: "Find Practical Workplace ",
+      heroTitleAccent: "AI Workflows",
+      heroSubtitle: "Stop drowning in AI noise. Take back control with your curated AI workflow & prompt library.",
+      searchPlaceholder: "Search AI workflows, audience, pain points, or prompts…",
+      sidebarSearchPlaceholder: "Search prompts or keywords…",
+      tagSearchPlaceholder: "Search tags…",
+      filterHeading: "Filters",
+      resetFilters: "Reset",
+      labelSearch: "Search",
+      labelCategory: "Category",
+      labelSource: "Source",
+      labelSort: "Sort By",
+      labelTags: "Tags",
+      sortNewest: "Newest first",
+      sortOldest: "Oldest first",
+      sortTitle: "Title A–Z",
+      allLabel: "All",
+      openDetail: "View 3 Steps →",
+      copyPrompt: "Copy Prompt",
+      copied: "Copied ✓",
+      noTagsMatch: "No matching tags",
+      emptyTitle: "No matching workflows found",
+      emptyDesc: "Try another keyword or tag, or click Reset Filters to view all cards.",
+      resetAllBtn: "Reset Filters",
+      catMap: {
+        全部: "All",
+        文書與會議: "Docs & Meetings",
+        內容與營銷: "Content & Marketing",
+        數據與報表: "Data & Reports",
+        客戶與營運: "Ops & Support",
+        個人效率: "Productivity",
+        自動化串接: "Automation",
+      },
+    },
+  };
+
+  const TAG_KEYWORDS = [
+    { tag: "n8n", re: /\bn8n\b/i },
+    { tag: "Zapier", re: /\bzapier\b/i },
+    { tag: "AI Agent", re: /\bai\s*agent|agentic|護欄|guardrail/i },
+    { tag: "API", re: /\bapi\b|分頁|pagination|webhook/i },
+    { tag: "GitHub", re: /\bgithub\b/i },
+    { tag: "Prompt", re: /\bprompt\b|提示詞/i },
+    { tag: "數據清洗", re: /清洗|試算表|excel|csv|數據|data/i },
+    { tag: "會議紀錄", re: /會議|錄音|逐字稿/i },
+    { tag: "內容營銷", re: /貼文|linkedin|instagram|營銷|edm/i },
+    { tag: "客服營運", re: /客戶|客服|查詢|faq|營運/i },
+    { tag: "自動化", re: /自動化|automation|排程|工作流|workflow/i },
+    { tag: "Webhook", re: /webhook|事件驅動|event/i },
+    { tag: "學習效率", re: /學習|簡報|研究|摘要|studying/i },
+  ];
 
   const CATEGORIES = [
     "文書與會議",
@@ -34,7 +174,12 @@
   const state = {
     allCases: [],
     selectedCategory: "全部",
+    selectedSource: "全部",
+    selectedTag: "",
+    sortBy: "newest",
     searchQuery: "",
+    tagSearchQuery: "",
+    lang: "zh-HK",
     modalPlan: "free",
     activeDetailItem: null,
   };
@@ -43,13 +188,24 @@
     brandName: document.getElementById("brandName"),
     brandTagline: document.getElementById("brandTagline"),
     footerBrandName: document.getElementById("footerBrandName"),
+    langSelect: document.getElementById("langSelect"),
+    heroTitle: document.getElementById("heroTitle"),
+    heroSubtitle: document.getElementById("heroSubtitle"),
     totalCount: document.getElementById("totalCount"),
     lastUpdated: document.getElementById("lastUpdated"),
     sponsorSlot: document.getElementById("sponsorSlot"),
     searchInput: document.getElementById("searchInput"),
+    sidebarSearchInput: document.getElementById("sidebarSearchInput"),
     clearSearch: document.getElementById("clearSearch"),
     resultSummary: document.getElementById("resultSummary"),
     categoryFilters: document.getElementById("categoryFilters"),
+    categorySelect: document.getElementById("categorySelect"),
+    sourceSelect: document.getElementById("sourceSelect"),
+    sortSelect: document.getElementById("sortSelect"),
+    tagSearchInput: document.getElementById("tagSearchInput"),
+    tagList: document.getElementById("tagList"),
+    activeTagBadge: document.getElementById("activeTagBadge"),
+    sidebarResetBtn: document.getElementById("sidebarResetBtn"),
     cardsGrid: document.getElementById("cardsGrid"),
     statusMessage: document.getElementById("statusMessage"),
     heroSearchForm: document.getElementById("heroSearchForm"),
@@ -333,6 +489,86 @@
     document.body.style.overflow = "";
   }
 
+  function t(key) {
+    const pack = I18N[state.lang] || I18N["zh-HK"];
+    return pack[key] || I18N["zh-HK"][key] || key;
+  }
+
+  function translateCategory(cat) {
+    const pack = I18N[state.lang] || I18N["zh-HK"];
+    return (pack.catMap && pack.catMap[cat]) || cat;
+  }
+
+  function applyLanguage(lang) {
+    state.lang = I18N[lang] ? lang : "zh-HK";
+    document.documentElement.lang = state.lang;
+    try {
+      localStorage.setItem(LANG_KEY, state.lang);
+    } catch {
+      // ignore storage errors
+    }
+    if (elements.langSelect) {
+      elements.langSelect.value = state.lang;
+    }
+
+    document.querySelectorAll("[data-i18n]").forEach((el) => {
+      const key = el.getAttribute("data-i18n");
+      if (key) el.textContent = t(key);
+    });
+
+    if (elements.heroTitle) {
+      elements.heroTitle.textContent = "";
+      elements.heroTitle.appendChild(document.createTextNode(t("heroTitlePrefix")));
+      const accent = document.createElement("span");
+      accent.className = "text-accent";
+      accent.textContent = t("heroTitleAccent");
+      elements.heroTitle.appendChild(accent);
+    }
+    if (elements.heroSubtitle) {
+      elements.heroSubtitle.textContent = t("heroSubtitle");
+    }
+    if (elements.searchInput) {
+      elements.searchInput.placeholder = t("searchPlaceholder");
+    }
+    if (elements.sidebarSearchInput) {
+      elements.sidebarSearchInput.placeholder = t("sidebarSearchPlaceholder");
+    }
+    if (elements.tagSearchInput) {
+      elements.tagSearchInput.placeholder = t("tagSearchPlaceholder");
+    }
+
+    if (state.allCases.length > 0) {
+      renderCategoryFilters();
+      renderSidebarDropdowns();
+      renderTagCloud();
+      renderCards();
+    }
+  }
+
+  function computeItemTags(item) {
+    if (Array.isArray(item.tags) && item.tags.length > 0) {
+      return item.tags.map((x) => String(x).trim()).filter(Boolean);
+    }
+    const text = [
+      item.title,
+      item.audience,
+      item.pain_point,
+      item.prompt,
+      item.source_name,
+      item.category,
+    ].join(" ");
+    const found = [];
+    for (const rule of TAG_KEYWORDS) {
+      if (rule.re.test(text) && !found.includes(rule.tag)) {
+        found.push(rule.tag);
+      }
+    }
+    if (item.category && !found.includes(item.category)) {
+      found.push(item.category);
+    }
+    return found.slice(0, 5);
+  }
+
   function buildSearchText(item) {
     const parts = [
       item.title,
@@ -342,20 +578,150 @@
       Array.isArray(item.steps) ? item.steps.join(" ") : "",
       item.prompt,
       item.source_name,
+      Array.isArray(item._tags) ? item._tags.join(" ") : "",
     ];
     return parts.join(" ").toLowerCase();
   }
 
   function getFilteredCases() {
     const q = state.searchQuery.trim().toLowerCase();
-    return state.allCases.filter((item) => {
+    const list = state.allCases.filter((item) => {
       const matchCat =
         state.selectedCategory === "全部" ||
         item.category === state.selectedCategory;
       if (!matchCat) return false;
+      const matchSource =
+        state.selectedSource === "全部" ||
+        item.source_name === state.selectedSource;
+      if (!matchSource) return false;
+      const matchTag =
+        !state.selectedTag ||
+        (Array.isArray(item._tags) && item._tags.includes(state.selectedTag));
+      if (!matchTag) return false;
       if (!q) return true;
       return buildSearchText(item).includes(q);
     });
+
+    const sorted = [...list];
+    if (state.sortBy === "oldest") {
+      sorted.sort((a, b) =>
+        String(a.added_date || a.published_date || "").localeCompare(
+          String(b.added_date || b.published_date || "")
+        )
+      );
+    } else if (state.sortBy === "title") {
+      sorted.sort((a, b) =>
+        String(a.title || "").localeCompare(String(b.title || ""), "zh-Hant")
+      );
+    }
+    return sorted;
+  }
+
+  function hasActiveFilters() {
+    return (
+      state.selectedCategory !== "全部" ||
+      state.selectedSource !== "全部" ||
+      Boolean(state.selectedTag) ||
+      Boolean(state.searchQuery.trim()) ||
+      state.sortBy !== "newest"
+    );
+  }
+
+  function resetAllFilters() {
+    state.selectedCategory = "全部";
+    state.selectedSource = "全部";
+    state.selectedTag = "";
+    state.sortBy = "newest";
+    state.searchQuery = "";
+    state.tagSearchQuery = "";
+    elements.searchInput.value = "";
+    if (elements.sidebarSearchInput) elements.sidebarSearchInput.value = "";
+    if (elements.tagSearchInput) elements.tagSearchInput.value = "";
+    if (elements.sortSelect) elements.sortSelect.value = "newest";
+    elements.clearSearch.hidden = true;
+    renderCategoryFilters();
+    renderSidebarDropdowns();
+    renderTagCloud();
+    renderCards();
+  }
+
+  function renderSidebarDropdowns() {
+    if (elements.categorySelect) {
+      elements.categorySelect.innerHTML = "";
+      const labels = ["全部", ...CATEGORIES];
+      for (const label of labels) {
+        const opt = document.createElement("option");
+        opt.value = label;
+        opt.textContent = translateCategory(label);
+        if (state.selectedCategory === label) opt.selected = true;
+        elements.categorySelect.appendChild(opt);
+      }
+    }
+
+    if (elements.sourceSelect) {
+      const sources = Array.from(
+        new Set(state.allCases.map((c) => c.source_name).filter(Boolean))
+      ).sort();
+      elements.sourceSelect.innerHTML = "";
+      const allOpt = document.createElement("option");
+      allOpt.value = "全部";
+      allOpt.textContent = t("allLabel");
+      if (state.selectedSource === "全部") allOpt.selected = true;
+      elements.sourceSelect.appendChild(allOpt);
+      for (const src of sources) {
+        const opt = document.createElement("option");
+        opt.value = src;
+        opt.textContent = src;
+        if (state.selectedSource === src) opt.selected = true;
+        elements.sourceSelect.appendChild(opt);
+      }
+    }
+  }
+
+  function renderTagCloud() {
+    if (!elements.tagList) return;
+    const tagCounts = new Map();
+    for (const item of state.allCases) {
+      for (const tg of item._tags || []) {
+        tagCounts.set(tg, (tagCounts.get(tg) || 0) + 1);
+      }
+    }
+    const q = state.tagSearchQuery.trim().toLowerCase();
+    const sortedTags = Array.from(tagCounts.entries())
+      .filter(([tg]) => !q || tg.toLowerCase().includes(q))
+      .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
+
+    elements.tagList.innerHTML = "";
+    if (sortedTags.length === 0) {
+      const empty = document.createElement("span");
+      empty.className = "tag-empty";
+      empty.textContent = t("noTagsMatch");
+      elements.tagList.appendChild(empty);
+    } else {
+      const frag = document.createDocumentFragment();
+      for (const [tg, count] of sortedTags) {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tag-chip" + (state.selectedTag === tg ? " active" : "");
+        btn.textContent = `${tg} (${count})`;
+        btn.addEventListener("click", () => {
+          state.selectedTag = state.selectedTag === tg ? "" : tg;
+          renderTagCloud();
+          renderCards();
+        });
+        frag.appendChild(btn);
+      }
+      elements.tagList.appendChild(frag);
+    }
+
+    if (elements.activeTagBadge) {
+      if (state.selectedTag) {
+        elements.activeTagBadge.textContent = state.selectedTag;
+        elements.activeTagBadge.hidden = false;
+      } else {
+        elements.activeTagBadge.hidden = true;
+      }
+    }
   }
 
   function renderCategoryFilters() {
@@ -386,7 +752,7 @@
       );
 
       const textSpan = document.createElement("span");
-      textSpan.textContent = label;
+      textSpan.textContent = translateCategory(label);
 
       const countSpan = document.createElement("span");
       countSpan.className = "filter-count";
@@ -396,6 +762,7 @@
       btn.addEventListener("click", () => {
         state.selectedCategory = label;
         renderCategoryFilters();
+        renderSidebarDropdowns();
         renderCards();
       });
 
@@ -665,33 +1032,49 @@
     pain.className = clampClass ? `pin-pain ${clampClass}` : "pin-pain";
     pain.textContent = item.pain_point || "減少重複人手處理，提升日常工作效率。";
 
+    const tagsWrap = document.createElement("div");
+    tagsWrap.className = "pin-tags";
+    for (const tg of (item._tags || []).slice(0, 3)) {
+      const mini = document.createElement("button");
+      mini.type = "button";
+      mini.className = "pin-tag-mini";
+      mini.textContent = tg;
+      mini.addEventListener("click", (event) => {
+        event.stopPropagation();
+        state.selectedTag = state.selectedTag === tg ? "" : tg;
+        renderTagCloud();
+        renderCards();
+      });
+      tagsWrap.appendChild(mini);
+    }
+
     const footer = document.createElement("div");
     footer.className = "pin-footer";
 
     const openHint = document.createElement("span");
     openHint.className = "pin-open-hint";
-    openHint.textContent = "睇 3 步詳情 →";
+    openHint.textContent = t("openDetail");
 
     const quickCopyBtn = document.createElement("button");
     quickCopyBtn.type = "button";
     quickCopyBtn.className = "pin-quick-copy";
-    quickCopyBtn.textContent = "複製 Prompt";
+    quickCopyBtn.textContent = t("copyPrompt");
 
     let copyTimer = null;
     quickCopyBtn.addEventListener("click", async (event) => {
       event.stopPropagation();
       const ok = await copyToClipboard(String(item.prompt || ""));
       if (copyTimer) clearTimeout(copyTimer);
-      quickCopyBtn.textContent = ok ? "已複製 ✓" : "複製失敗";
+      quickCopyBtn.textContent = ok ? t("copied") : "複製失敗";
       quickCopyBtn.classList.toggle("copied", ok);
       copyTimer = setTimeout(() => {
-        quickCopyBtn.textContent = "複製 Prompt";
+        quickCopyBtn.textContent = t("copyPrompt");
         quickCopyBtn.classList.remove("copied");
       }, 1800);
     });
 
     footer.append(openHint, quickCopyBtn);
-    body.append(metaLine, title, audience, pain, footer);
+    body.append(metaLine, title, audience, pain, tagsWrap, footer);
     article.append(cover, body);
 
     article.addEventListener("click", () => openDetailModal(item));
@@ -717,15 +1100,8 @@
       const resetBtn = document.createElement("button");
       resetBtn.type = "button";
       resetBtn.className = "reset-btn";
-      resetBtn.textContent = "重設篩選";
-      resetBtn.addEventListener("click", () => {
-        state.selectedCategory = "全部";
-        state.searchQuery = "";
-        elements.searchInput.value = "";
-        elements.clearSearch.hidden = true;
-        renderCategoryFilters();
-        renderCards();
-      });
+      resetBtn.textContent = t("resetAllBtn");
+      resetBtn.addEventListener("click", resetAllFilters);
       elements.statusMessage.appendChild(resetBtn);
     }
 
@@ -735,8 +1111,11 @@
   function renderCards() {
     const filtered = getFilteredCases();
     elements.clearSearch.hidden = state.searchQuery.length === 0;
+    if (elements.sidebarResetBtn) {
+      elements.sidebarResetBtn.hidden = !hasActiveFilters();
+    }
 
-    if (state.searchQuery.trim() || state.selectedCategory !== "全部") {
+    if (hasActiveFilters()) {
       elements.resultSummary.textContent = `顯示 ${filtered.length} / ${state.allCases.length} 張卡片`;
     } else {
       elements.resultSummary.textContent = `共 ${state.allCases.length} 張實戰卡片`;
@@ -745,11 +1124,7 @@
     elements.cardsGrid.innerHTML = "";
 
     if (filtered.length === 0) {
-      showStatus(
-        "搵唔到符合條件嘅案例",
-        "試吓轉另一個關鍵字或者撳返「重設篩選」睇晒全部工作流卡片。",
-        true
-      );
+      showStatus(t("emptyTitle"), t("emptyDesc"), true);
       return;
     }
 
@@ -781,15 +1156,66 @@
   function bindEvents() {
     elements.searchInput.addEventListener("input", (event) => {
       state.searchQuery = event.target.value;
+      if (elements.sidebarSearchInput) {
+        elements.sidebarSearchInput.value = state.searchQuery;
+      }
       renderCards();
     });
+
+    if (elements.sidebarSearchInput) {
+      elements.sidebarSearchInput.addEventListener("input", (event) => {
+        state.searchQuery = event.target.value;
+        elements.searchInput.value = state.searchQuery;
+        renderCards();
+      });
+    }
 
     elements.clearSearch.addEventListener("click", () => {
       state.searchQuery = "";
       elements.searchInput.value = "";
+      if (elements.sidebarSearchInput) elements.sidebarSearchInput.value = "";
       elements.searchInput.focus();
       renderCards();
     });
+
+    if (elements.categorySelect) {
+      elements.categorySelect.addEventListener("change", (event) => {
+        state.selectedCategory = event.target.value;
+        renderCategoryFilters();
+        renderCards();
+      });
+    }
+
+    if (elements.sourceSelect) {
+      elements.sourceSelect.addEventListener("change", (event) => {
+        state.selectedSource = event.target.value;
+        renderCards();
+      });
+    }
+
+    if (elements.sortSelect) {
+      elements.sortSelect.addEventListener("change", (event) => {
+        state.sortBy = event.target.value;
+        renderCards();
+      });
+    }
+
+    if (elements.tagSearchInput) {
+      elements.tagSearchInput.addEventListener("input", (event) => {
+        state.tagSearchQuery = event.target.value;
+        renderTagCloud();
+      });
+    }
+
+    if (elements.sidebarResetBtn) {
+      elements.sidebarResetBtn.addEventListener("click", resetAllFilters);
+    }
+
+    if (elements.langSelect) {
+      elements.langSelect.addEventListener("change", (event) => {
+        applyLanguage(event.target.value);
+      });
+    }
 
     document.querySelectorAll("[data-open-subscribe]").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -898,8 +1324,15 @@
   }
 
   async function init() {
+    let savedLang = "zh-HK";
+    try {
+      savedLang = localStorage.getItem(LANG_KEY) || "zh-HK";
+    } catch {
+      savedLang = "zh-HK";
+    }
     applySiteConfig();
     bindEvents();
+    applyLanguage(savedLang);
 
     const cacheBust = Math.floor(Date.now() / 60000);
     try {
@@ -910,13 +1343,18 @@
         throw new Error(`HTTP ${response.status}`);
       }
       const data = await response.json();
-      const cases = Array.isArray(data.cases) ? data.cases : [];
+      const cases = (Array.isArray(data.cases) ? data.cases : []).map((item) => ({
+        ...item,
+        _tags: computeItemTags(item),
+      }));
 
       state.allCases = cases;
       elements.totalCount.textContent = `${cases.length} 張`;
       elements.lastUpdated.textContent = formatUpdatedTime(data.updated_at);
 
       renderCategoryFilters();
+      renderSidebarDropdowns();
+      renderTagCloud();
       renderCards();
       handleDeepLinkScroll();
     } catch (error) {
