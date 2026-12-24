@@ -3,46 +3,117 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>AI 實戰工作流目錄｜香港職場每日自動化案例</title>
+    <title>朝八 AI 實戰庫｜香港職場每日自動化工作流與 Prompt</title>
     <meta
       name="description"
-      content="每日自動精選最新 AI 工作流與自動化應用案例，以繁體中文（香港職場易讀語氣）整理成包含 3 步做法同可一鍵複製 Prompt 嘅實用卡片。"
+      content="每日香港時間早上 08:00 自動篩選全球最新 AI 與自動化應用，改寫成香港職場易讀繁體中文工作流卡片，附 3 步做法同可一鍵複製 Prompt。"
     />
+    <meta property="og:title" content="朝八 AI 實戰庫｜香港職場每日自動化工作流" />
+    <meta
+      property="og:description"
+      content="唔講深奧技術，每日 3 分鐘抄走香港打工仔即用嘅 AI 工作流＋Prompt。"
+    />
+    <meta property="og:type" content="website" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+TC:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
-    <header class="site-header">
-      <div class="container header-inner">
-        <div class="brand-block">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a href="#top" class="brand-lockup" aria-label="返回首頁頂部">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="3" width="8" height="8" rx="2.2" fill="currentColor" opacity="0.95" />
+              <rect x="13" y="3" width="8" height="8" rx="2.2" fill="currentColor" opacity="0.55" />
+              <rect x="3" y="13" width="8" height="8" rx="2.2" fill="currentColor" opacity="0.55" />
+              <rect x="13" y="13" width="8" height="8" rx="2.2" fill="currentColor" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <strong id="brandName">朝八 AI 實戰庫</strong>
+            <span id="brandTagline">HK WORKFLOW HUB</span>
+          </span>
+        </a>
+
+        <nav class="topnav" aria-label="主導覽列">
+          <a href="#directory">實戰目錄</a>
+          <a href="#pricing">訂閱方案</a>
+          <a href="#sponsor">贊助與合作</a>
+        </nav>
+
+        <button
+          id="navSubscribeBtn"
+          type="button"
+          class="btn btn-primary btn-sm"
+          data-open-subscribe="free"
+        >
+          免費 Email 訂閱
+        </button>
+      </div>
+    </header>
+
+    <!-- Executive Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-inner">
+        <div class="hero-copy">
           <div class="eyebrow">
             <span class="pulse-dot" aria-hidden="true"></span>
             每日香港時間 08:00 自動更新
           </div>
-          <h1>AI 實戰工作流目錄</h1>
-          <p class="subtitle">
-            精選全球最新 AI 與自動化應用，轉化成香港職場即學即用嘅繁體中文工作流卡片。
+          <h1>
+            每日 3 分鐘，抄走香港職場最實用的 <span class="text-accent">AI 工作流</span>
+          </h1>
+          <p class="hero-subtitle">
+            自動篩選全球最新自動化與 AI 應用案例，改寫成貼地易讀嘅繁體中文卡片——每張附 3 步做法同可一鍵複製 Prompt。
+          </p>
+
+          <form id="heroSubscribeForm" class="hero-form" novalidate>
+            <input
+              id="heroEmailInput"
+              type="email"
+              inputmode="email"
+              placeholder="輸入工作電郵（免費訂閱每週精選）"
+              aria-label="輸入電郵地址訂閱每週精選"
+              required
+            />
+            <button type="submit" class="btn btn-primary btn-lg">
+              免費訂閱每週精選
+            </button>
+          </form>
+          <p id="heroSubscribeMsg" class="form-feedback" aria-live="polite" hidden></p>
+          <p class="trust-note">
+            完全免費 · 逢星期一早上 08:00 發送精選 · 隨時一鍵退訂
           </p>
         </div>
-        <div class="meta-badges" aria-label="目錄統計資訊">
-          <div class="meta-pill">
-            <span class="meta-label">已收錄</span>
+
+        <div class="stats-strip" aria-label="目錄統計資訊">
+          <div class="stat-item">
+            <span class="stat-label">已收錄實戰卡片</span>
             <strong id="totalCount">—</strong>
           </div>
-          <div class="meta-pill">
-            <span class="meta-label">最後更新</span>
+          <div class="stat-item">
+            <span class="stat-label">最後更新時間</span>
             <strong id="lastUpdated">載入中…</strong>
+          </div>
+          <div class="stat-item">
+            <span class="stat-label">覆蓋職場場景</span>
+            <strong>6 大分類</strong>
           </div>
         </div>
       </div>
-    </header>
+    </section>
 
-    <div class="toolbar-sticky">
+    <!-- Native Editorial Sponsor / Affiliate Slot -->
+    <section id="sponsorSlot" class="container sponsor-wrapper" aria-label="精選夥伴資訊" hidden></section>
+
+    <!-- Sticky Search & Filter Toolbar + Directory -->
+    <div id="directory" class="toolbar-sticky">
       <div class="container toolbar-inner">
         <div class="search-row">
           <div class="search-box">
@@ -92,17 +163,186 @@
       <section id="cardsGrid" class="cards-grid" aria-label="AI 應用案例列表"></section>
     </main>
 
+    <!-- Free vs Paid Pricing Section -->
+    <section id="pricing" class="pricing-section" aria-labelledby="pricingTitle">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-kicker">SUBSCRIPTION PLANS</span>
+          <h2 id="pricingTitle">選擇適合你的訂閱方案</h2>
+          <p>
+            公開目錄永久免費瀏覽；如果想直接攞「即插即用模板包」同無廣告深度拆解，歡迎升級 Pro 會員。
+          </p>
+        </div>
+
+        <div class="pricing-grid">
+          <!-- Free Plan -->
+          <article class="plan-card">
+            <div class="plan-top">
+              <h3>免費訂閱</h3>
+              <span class="plan-badge-soft">Free</span>
+            </div>
+            <div class="plan-price">
+              <strong>HK$0</strong>
+              <span>/ 永久免費</span>
+            </div>
+            <p class="plan-desc">適合想每日花 3 分鐘追蹤最新 AI 職場應用嘅上班族。</p>
+            <ul class="plan-features">
+              <li>每日最新公開工作流目錄</li>
+              <li>即時關鍵字搜尋與 6 大分類篩選</li>
+              <li>一鍵複製所有基礎 Prompt 範本</li>
+              <li>每週一免費精選 Email 電子報（含精選夥伴資訊）</li>
+            </ul>
+            <button
+              type="button"
+              class="btn btn-outline btn-block"
+              data-open-subscribe="free"
+            >
+              免費 Email 訂閱
+            </button>
+          </article>
+
+          <!-- Pro Plan -->
+          <article class="plan-card plan-card-featured">
+            <div class="plan-top">
+              <h3>Pro 進階會員</h3>
+              <span class="plan-badge-accent">推薦</span>
+            </div>
+            <div class="plan-price">
+              <strong id="proPriceMonthly">HK$68</strong>
+              <span>/ 月</span>
+            </div>
+            <p id="proYearlyNote" class="plan-subnote">年繳折合 HK$55 / 月</p>
+            <p class="plan-desc">適合想直接慳返十幾個鐘摸索時間嘅主管、營銷同中小企老闆。</p>
+            <ul class="plan-features">
+              <li>解鎖全庫歷史案例與進階篩選</li>
+              <li>一鍵匯入 n8n / Make / Notion 實戰模板包</li>
+              <li>每週 1 個香港商業場景深度拆解</li>
+              <li>無廣告純淨版電子報 + 會員發問許願池</li>
+            </ul>
+            <button
+              id="proCheckoutBtn"
+              type="button"
+              class="btn btn-primary btn-block"
+            >
+              升級 Pro / 登記早鳥通知
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- B2B & Sponsor Callout -->
+    <section id="sponsor" class="container sponsor-cta-section" aria-labelledby="sponsorTitle">
+      <div class="sponsor-cta-card">
+        <div class="sponsor-cta-copy">
+          <span class="section-kicker">SPONSOR &amp; B2B</span>
+          <h2 id="sponsorTitle">電子報原生贊助 · 企業 AI 自動化代建</h2>
+          <p>
+            想將你嘅 AI 工具／職場課程曝光俾精準香港上班族？或者希望團隊幫你公司度身訂造一套自動化工作流？歡迎直接聯絡洽談。
+          </p>
+        </div>
+        <div class="sponsor-cta-actions">
+          <a id="sponsorContactBtn" href="mailto:hello@example.com" class="btn btn-dark btn-lg">
+            聯絡洽談合作
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
     <footer class="site-footer">
       <div class="container footer-inner">
-        <p>
-          資料由公開 RSS 來源每日自動抓取，並經 AI 自動改寫整理（逢香港時間早上 08:00 透過 GitHub Actions 排程更新）。
-        </p>
-        <p class="footer-note">
-          使用任何 AI Prompt 前，請先移除客戶私隱或公司機密資料，並覆核輸出內容。
-        </p>
+        <div class="footer-brand">
+          <strong id="footerBrandName">朝八 AI 實戰庫</strong>
+          <p>
+            資料由公開 RSS 來源每日自動抓取，並經 AI 自動改寫整理（逢香港時間早上 08:00 透過 GitHub Actions 排程更新）。
+          </p>
+          <p class="footer-note">
+            使用任何 AI Prompt 前，請先移除客戶私隱或公司機密資料，並覆核輸出內容。
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#directory">實戰目錄</a>
+          <a href="#pricing">訂閱方案</a>
+          <a href="#sponsor">贊助與合作</a>
+          <button type="button" class="link-btn" data-open-subscribe="free">Email 訂閱</button>
+        </div>
       </div>
     </footer>
 
+    <!-- Email Subscription Modal -->
+    <div
+      id="subscribeModal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="modalTitle"
+      hidden
+    >
+      <div class="modal-dialog">
+        <button id="closeModalBtn" type="button" class="modal-close" aria-label="關閉視窗">
+          <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M5 5l10 10M15 5L5 15" stroke-linecap="round"></path>
+          </svg>
+        </button>
+
+        <h2 id="modalTitle" class="modal-title">訂閱每週 AI 實戰精選</h2>
+        <p id="modalSubtitle" class="modal-subtitle">
+          逢星期一早上 08:00 將最實用嘅 5 個香港職場工作流寄到你信箱，隨時可退訂。
+        </p>
+
+        <div class="plan-toggle" role="tablist" aria-label="選擇登記方案">
+          <button
+            id="modalTabFree"
+            type="button"
+            class="plan-toggle-btn active"
+            role="tab"
+            aria-selected="true"
+            data-plan="free"
+          >
+            免費每週精選
+          </button>
+          <button
+            id="modalTabPro"
+            type="button"
+            class="plan-toggle-btn"
+            role="tab"
+            aria-selected="false"
+            data-plan="pro"
+          >
+            Pro 早鳥優先通知
+          </button>
+        </div>
+
+        <form id="modalSubscribeForm" class="modal-form" novalidate>
+          <label class="field-label" for="modalEmailInput">電郵地址 *</label>
+          <input
+            id="modalEmailInput"
+            type="email"
+            inputmode="email"
+            placeholder="name@company.com"
+            required
+          />
+
+          <label class="field-label" for="modalRoleSelect">你的主要角色（選填）</label>
+          <select id="modalRoleSelect">
+            <option value="">選擇角色，方便推送最貼題案例…</option>
+            <option value="行政／HR">行政 / HR</option>
+            <option value="營銷／內容">數碼營銷 / 內容</option>
+            <option value="數據／營運">數據 / 營運分析</option>
+            <option value="PM／管理層">項目經理 / 管理層</option>
+            <option value="創業者／其他">中小企老闆 / 創業者 / 其他</option>
+          </select>
+
+          <button id="modalSubmitBtn" type="submit" class="btn btn-primary btn-block btn-lg">
+            立即免費訂閱
+          </button>
+          <p id="modalSubscribeMsg" class="form-feedback" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </div>
+
+    <script src="./config.js" defer></script>
     <script src="./app.js" defer></script>
   </body>
 </html>

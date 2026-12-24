@@ -1,6 +1,9 @@
 (() => {
   "use strict";
 
+  const CONFIG = window.SITE_CONFIG || {};
+  const SUBSCRIBERS_KEY = "hk_ai_workflow_subscribers_v1";
+
   const CATEGORIES = [
     "文書與會議",
     "內容與營銷",
@@ -23,17 +26,40 @@
     allCases: [],
     selectedCategory: "全部",
     searchQuery: "",
+    modalPlan: "free",
   };
 
   const elements = {
+    brandName: document.getElementById("brandName"),
+    brandTagline: document.getElementById("brandTagline"),
+    footerBrandName: document.getElementById("footerBrandName"),
     totalCount: document.getElementById("totalCount"),
     lastUpdated: document.getElementById("lastUpdated"),
+    sponsorSlot: document.getElementById("sponsorSlot"),
     searchInput: document.getElementById("searchInput"),
     clearSearch: document.getElementById("clearSearch"),
     resultSummary: document.getElementById("resultSummary"),
     categoryFilters: document.getElementById("categoryFilters"),
     cardsGrid: document.getElementById("cardsGrid"),
     statusMessage: document.getElementById("statusMessage"),
+    heroSubscribeForm: document.getElementById("heroSubscribeForm"),
+    heroEmailInput: document.getElementById("heroEmailInput"),
+    heroSubscribeMsg: document.getElementById("heroSubscribeMsg"),
+    proPriceMonthly: document.getElementById("proPriceMonthly"),
+    proYearlyNote: document.getElementById("proYearlyNote"),
+    proCheckoutBtn: document.getElementById("proCheckoutBtn"),
+    sponsorContactBtn: document.getElementById("sponsorContactBtn"),
+    subscribeModal: document.getElementById("subscribeModal"),
+    closeModalBtn: document.getElementById("closeModalBtn"),
+    modalTitle: document.getElementById("modalTitle"),
+    modalSubtitle: document.getElementById("modalSubtitle"),
+    modalTabFree: document.getElementById("modalTabFree"),
+    modalTabPro: document.getElementById("modalTabPro"),
+    modalSubscribeForm: document.getElementById("modalSubscribeForm"),
+    modalEmailInput: document.getElementById("modalEmailInput"),
+    modalRoleSelect: document.getElementById("modalRoleSelect"),
+    modalSubmitBtn: document.getElementById("modalSubmitBtn"),
+    modalSubscribeMsg: document.getElementById("modalSubscribeMsg"),
   };
 
   function safeHttpUrl(url) {
@@ -50,23 +76,239 @@
     return "";
   }
 
+  function safeLinkUrl(url) {
+    if (typeof url !== "string") return "";
+    const trimmed = url.trim();
+    if (trimmed.startsWith("#")) return trimmed;
+    return safeHttpUrl(trimmed);
+  }
+
   function formatUpdatedTime(isoString) {
     if (!isoString) return "未有紀錄";
     const date = new Date(isoString);
     if (Number.isNaN(date.getTime())) return String(isoString);
     try {
-      return new Intl.DateTimeFormat("zh-HK", {
-        timeZone: "Asia/Hong_Kong",
-        year: "numeric",
-        month: "2-digit",
-        day: "2-digit",
-        hour: "2-digit",
-        minute: "2-digit",
-        hour12: false,
-      }).format(date) + " HKT";
+      return (
+        new Intl.DateTimeFormat("zh-HK", {
+          timeZone: "Asia/Hong_Kong",
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          hour12: false,
+        }).format(date) + " HKT"
+      );
     } catch {
       return String(isoString).slice(0, 16).replace("T", " ");
     }
+  }
+
+  function isValidEmail(email) {
+    return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  }
+
+  function applySiteConfig() {
+    if (CONFIG.brandName) {
+      elements.brandName.textContent = CONFIG.brandName;
+      elements.footerBrandName.textContent = CONFIG.brandName;
+    }
+    if (CONFIG.brandTagline) {
+      elements.brandTagline.textContent = CONFIG.brandTagline;
+    }
+    if (CONFIG.proPlan) {
+      if (CONFIG.proPlan.priceMonthly) {
+        elements.proPriceMonthly.textContent = CONFIG.proPlan.priceMonthly;
+      }
+      if (CONFIG.proPlan.priceYearlyNote) {
+        elements.proYearlyNote.textContent = CONFIG.proPlan.priceYearlyNote;
+      }
+    }
+    if (CONFIG.contactEmail && typeof CONFIG.contactEmail === "string") {
+      const subject = encodeURIComponent(
+        `查詢廣告贊助或企業 AI 自動化合作｜${CONFIG.brandName || "朝八 AI 實戰庫"}`
+      );
+      elements.sponsorContactBtn.href = `mailto:${CONFIG.contactEmail.trim()}?subject=${subject}`;
+    }
+
+    renderSponsorSlot();
+  }
+
+  function renderSponsorSlot() {
+    const slot = CONFIG.sponsorSlot;
+    if (!slot || !slot.enabled || !elements.sponsorSlot) {
+      if (elements.sponsorSlot) elements.sponsorSlot.hidden = true;
+      return;
+    }
+
+    elements.sponsorSlot.innerHTML = "";
+    const strip = document.createElement("div");
+    strip.className = "sponsor-strip";
+
+    const copy = document.createElement("div");
+    copy.className = "sponsor-strip-copy";
+
+    const badge = document.createElement("span");
+    badge.className = "sponsor-badge";
+    badge.textContent = slot.badge || "精選夥伴";
+
+    const title = document.createElement("strong");
+    title.textContent = slot.title || "";
+
+    const desc = document.createElement("p");
+    desc.textContent = slot.description || "";
+
+    copy.append(badge, title, desc);
+    strip.appendChild(copy);
+
+    const safeUrl = safeLinkUrl(slot.ctaUrl || "#sponsor");
+    if (safeUrl) {
+      const cta = document.createElement("a");
+      cta.className = "btn btn-outline btn-sm";
+      cta.href = safeUrl;
+      cta.textContent = slot.ctaText || "了解詳情";
+      if (safeUrl.startsWith("http")) {
+        cta.target = "_blank";
+        cta.rel = "noopener noreferrer sponsored";
+      }
+      strip.appendChild(cta);
+    }
+
+    elements.sponsorSlot.appendChild(strip);
+    elements.sponsorSlot.hidden = false;
+  }
+
+  function setFeedback(el, text, isSuccess) {
+    el.textContent = text;
+    el.classList.remove("is-success", "is-error");
+    el.classList.add(isSuccess ? "is-success" : "is-error");
+    el.hidden = false;
+  }
+
+  function saveLocalSubscriber(record) {
+    try {
+      const raw = localStorage.getItem(SUBSCRIBERS_KEY);
+      const list = raw ? JSON.parse(raw) : [];
+      const next = Array.isArray(list) ? list : [];
+      next.push(record);
+      localStorage.setItem(SUBSCRIBERS_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage restrictions
+    }
+  }
+
+  async function handleSubscribe({ email, plan, role, feedbackEl, submitBtn }) {
+    const cleanEmail = String(email || "").trim().toLowerCase();
+    if (!isValidEmail(cleanEmail)) {
+      setFeedback(feedbackEl, "請輸入有效嘅電郵地址（例如 name@company.com）。", false);
+      return false;
+    }
+
+    const subCfg = CONFIG.subscribe || {};
+    const endpoint = typeof subCfg.endpoint === "string" ? subCfg.endpoint.trim() : "";
+    const mode = subCfg.mode || "formspree";
+    const originalText = submitBtn.textContent;
+    submitBtn.disabled = true;
+    submitBtn.textContent = "處理中…";
+
+    try {
+      if (endpoint && mode === "redirect") {
+        const target = new URL(safeHttpUrl(endpoint));
+        target.searchParams.set("email", cleanEmail);
+        window.open(target.toString(), "_blank", "noopener,noreferrer");
+        setFeedback(feedbackEl, "已打開訂閱頁面，完成確認就正式加入每週精選！", true);
+        return true;
+      }
+
+      if (endpoint) {
+        const safeEndpoint = safeHttpUrl(endpoint);
+        if (!safeEndpoint) {
+          throw new Error("訂閱服務網址格式無效");
+        }
+        const resp = await fetch(safeEndpoint, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            Accept: "application/json",
+          },
+          body: JSON.stringify({
+            email: cleanEmail,
+            plan: plan === "pro" ? "pro_waitlist" : "free_weekly",
+            role: role || "未填寫",
+            source: window.location.href,
+            subscribed_at: new Date().toISOString(),
+          }),
+        });
+        if (!resp.ok) {
+          throw new Error(`HTTP ${resp.status}`);
+        }
+        const msg =
+          plan === "pro"
+            ? "登記成功！Pro 進階版開通後會第一時間通知你享有早鳥優惠。"
+            : "訂閱成功！逢星期一早上 08:00 為你送上最新 AI 實戰精選。";
+        setFeedback(feedbackEl, msg, true);
+        return true;
+      }
+
+      // Local demo mode when endpoint is not connected yet
+      saveLocalSubscriber({
+        email: cleanEmail,
+        plan,
+        role: role || "",
+        subscribedAt: new Date().toISOString(),
+      });
+      const demoMsg =
+        plan === "pro"
+          ? "已登記 Pro 早鳥優先通知（示範模式：串接 Formspree 後即可自動收集名單）。"
+          : "已登記免費每週精選（示範模式：喺 config.js 貼上 Formspree 或 Beehiiv 連結即可正式發信）。";
+      setFeedback(feedbackEl, demoMsg, true);
+      return true;
+    } catch (err) {
+      setFeedback(
+        feedbackEl,
+        `暫時未能送出訂閱請求，請稍後再試。（${err.message}）`,
+        false
+      );
+      return false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = originalText;
+    }
+  }
+
+  function setModalPlan(plan) {
+    state.modalPlan = plan === "pro" ? "pro" : "free";
+    const isPro = state.modalPlan === "pro";
+
+    elements.modalTabFree.classList.toggle("active", !isPro);
+    elements.modalTabFree.setAttribute("aria-selected", String(!isPro));
+    elements.modalTabPro.classList.toggle("active", isPro);
+    elements.modalTabPro.setAttribute("aria-selected", String(isPro));
+
+    if (isPro) {
+      elements.modalTitle.textContent = "登記 Pro 會員早鳥優先通知";
+      elements.modalSubtitle.textContent =
+        "模板包、深度商業拆解同無廣告電子報即將開放，登記後可獲早鳥優惠。";
+      elements.modalSubmitBtn.textContent = "登記 Pro 早鳥通知";
+    } else {
+      elements.modalTitle.textContent = "訂閱每週 AI 實戰精選";
+      elements.modalSubtitle.textContent =
+        "逢星期一早上 08:00 將最實用嘅 5 個香港職場工作流寄到你信箱，隨時可退訂。";
+      elements.modalSubmitBtn.textContent = "立即免費訂閱";
+    }
+    elements.modalSubscribeMsg.hidden = true;
+  }
+
+  function openSubscribeModal(plan = "free") {
+    setModalPlan(plan);
+    elements.subscribeModal.hidden = false;
+    document.body.style.overflow = "hidden";
+    setTimeout(() => elements.modalEmailInput.focus(), 50);
+  }
+
+  function closeSubscribeModal() {
+    elements.subscribeModal.hidden = true;
+    document.body.style.overflow = "";
   }
 
   function buildSearchText(item) {
@@ -114,8 +356,12 @@
     for (const label of orderedLabels) {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = "filter-pill" + (state.selectedCategory === label ? " active" : "");
-      btn.setAttribute("aria-pressed", state.selectedCategory === label ? "true" : "false");
+      btn.className =
+        "filter-pill" + (state.selectedCategory === label ? " active" : "");
+      btn.setAttribute(
+        "aria-pressed",
+        state.selectedCategory === label ? "true" : "false"
+      );
 
       const textSpan = document.createElement("span");
       textSpan.textContent = label;
@@ -138,7 +384,10 @@
   }
 
   async function copyToClipboard(text) {
-    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+    if (
+      navigator.clipboard &&
+      typeof navigator.clipboard.writeText === "function"
+    ) {
       try {
         await navigator.clipboard.writeText(text);
         return true;
@@ -169,6 +418,9 @@
   function createCardElement(item) {
     const article = document.createElement("article");
     article.className = "case-card";
+    if (item.id) {
+      article.id = `card-${item.id}`;
+    }
 
     // Top meta row
     const topMeta = document.createElement("div");
@@ -206,7 +458,9 @@
     painBox.className = "pain-box";
     const painLabel = document.createElement("strong");
     painLabel.textContent = "解決痛點：";
-    const painText = document.createTextNode(item.pain_point || "提升日常工作處理速度。");
+    const painText = document.createTextNode(
+      item.pain_point || "提升日常工作處理速度。"
+    );
     painBox.append(painLabel, painText);
 
     // 3 steps
@@ -272,9 +526,12 @@
 
     promptBox.append(promptHeader, promptPre);
 
-    // Footer with validated external link
+    // Footer with validated external link + deep-link share button
     const footer = document.createElement("div");
     footer.className = "card-footer";
+
+    const actions = document.createElement("div");
+    actions.className = "card-actions";
 
     const safeUrl = safeHttpUrl(item.source_url);
     if (safeUrl) {
@@ -284,18 +541,39 @@
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.textContent = "閱讀原文 ↗";
-      footer.appendChild(link);
+      actions.appendChild(link);
     } else {
       const span = document.createElement("span");
       span.className = "pub-date";
       span.textContent = item.source_name || "公開來源";
-      footer.appendChild(span);
+      actions.appendChild(span);
+    }
+
+    if (item.id) {
+      const shareBtn = document.createElement("button");
+      shareBtn.type = "button";
+      shareBtn.className = "share-btn";
+      shareBtn.textContent = "複製連結";
+      let shareTimer = null;
+      shareBtn.addEventListener("click", async () => {
+        const deepLink = `${window.location.origin}${window.location.pathname}#card-${item.id}`;
+        const ok = await copyToClipboard(deepLink);
+        if (shareTimer) clearTimeout(shareTimer);
+        shareBtn.textContent = ok ? "已複製連結 ✓" : "複製失敗";
+        shareBtn.classList.toggle("copied", ok);
+        shareTimer = setTimeout(() => {
+          shareBtn.textContent = "複製連結";
+          shareBtn.classList.remove("copied");
+        }, 2000);
+      });
+      actions.appendChild(shareBtn);
     }
 
     const pubDate = document.createElement("span");
     pubDate.className = "pub-date";
     pubDate.textContent = item.published_date ? `發佈：${item.published_date}` : "";
-    footer.appendChild(pubDate);
+
+    footer.append(actions, pubDate);
 
     article.append(
       topMeta,
@@ -365,7 +643,18 @@
     elements.cardsGrid.appendChild(fragment);
   }
 
-  async function init() {
+  function handleDeepLinkScroll() {
+    const hash = window.location.hash || "";
+    if (!hash.startsWith("#card-")) return;
+    const target = document.getElementById(hash.slice(1));
+    if (!target) return;
+    setTimeout(() => {
+      target.scrollIntoView({ behavior: "smooth", block: "center" });
+      target.classList.add("card-highlight");
+    }, 120);
+  }
+
+  function bindEvents() {
     elements.searchInput.addEventListener("input", (event) => {
       state.searchQuery = event.target.value;
       renderCards();
@@ -377,6 +666,74 @@
       elements.searchInput.focus();
       renderCards();
     });
+
+    document.querySelectorAll("[data-open-subscribe]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const plan = btn.getAttribute("data-open-subscribe") || "free";
+        openSubscribeModal(plan);
+      });
+    });
+
+    elements.proCheckoutBtn.addEventListener("click", () => {
+      const checkoutUrl = safeHttpUrl(
+        CONFIG.proPlan ? CONFIG.proPlan.checkoutUrl : ""
+      );
+      if (checkoutUrl) {
+        window.open(checkoutUrl, "_blank", "noopener,noreferrer");
+      } else {
+        openSubscribeModal("pro");
+      }
+    });
+
+    elements.closeModalBtn.addEventListener("click", closeSubscribeModal);
+    elements.subscribeModal.addEventListener("click", (event) => {
+      if (event.target === elements.subscribeModal) {
+        closeSubscribeModal();
+      }
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && !elements.subscribeModal.hidden) {
+        closeSubscribeModal();
+      }
+    });
+
+    elements.modalTabFree.addEventListener("click", () => setModalPlan("free"));
+    elements.modalTabPro.addEventListener("click", () => setModalPlan("pro"));
+
+    elements.heroSubscribeForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submitBtn = elements.heroSubscribeForm.querySelector('button[type="submit"]');
+      const ok = await handleSubscribe({
+        email: elements.heroEmailInput.value,
+        plan: "free",
+        role: "",
+        feedbackEl: elements.heroSubscribeMsg,
+        submitBtn,
+      });
+      if (ok) {
+        elements.heroEmailInput.value = "";
+      }
+    });
+
+    elements.modalSubscribeForm.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const ok = await handleSubscribe({
+        email: elements.modalEmailInput.value,
+        plan: state.modalPlan,
+        role: elements.modalRoleSelect.value,
+        feedbackEl: elements.modalSubscribeMsg,
+        submitBtn: elements.modalSubmitBtn,
+      });
+      if (ok) {
+        elements.modalEmailInput.value = "";
+        elements.modalRoleSelect.value = "";
+      }
+    });
+  }
+
+  async function init() {
+    applySiteConfig();
+    bindEvents();
 
     const cacheBust = Math.floor(Date.now() / 60000);
     try {
@@ -395,6 +752,7 @@
 
       renderCategoryFilters();
       renderCards();
+      handleDeepLinkScroll();
     } catch (error) {
       elements.totalCount.textContent = "—";
       elements.lastUpdated.textContent = "讀取失敗";
