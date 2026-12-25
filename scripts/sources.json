@@ -10,6 +10,31 @@
     "enabled": true
   },
   {
+    "name": "Product Hunt",
+    "url": "https://www.producthunt.com/feed",
+    "enabled": true
+  },
+  {
+    "name": "Dev.to - Video",
+    "url": "https://dev.to/feed/tag/video",
+    "enabled": true
+  },
+  {
+    "name": "Dev.to - Design",
+    "url": "https://dev.to/feed/tag/design",
+    "enabled": true
+  },
+  {
+    "name": "Smashing Magazine",
+    "url": "https://www.smashingmagazine.com/feed/",
+    "enabled": true
+  },
+  {
+    "name": "Dev.to - Productivity",
+    "url": "https://dev.to/feed/tag/productivity",
+    "enabled": true
+  },
+  {
     "name": "Dev.to - AI",
     "url": "https://dev.to/feed/tag/ai",
     "enabled": true

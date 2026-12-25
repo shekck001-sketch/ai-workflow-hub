@@ -45,6 +45,8 @@
         客戶與營運: "客戶與營運",
         個人效率: "個人效率",
         自動化串接: "自動化串接",
+        影音與剪片: "影音與剪片",
+        排版與設計: "排版與設計",
       },
     },
     "zh-CN": {
@@ -85,6 +87,8 @@
         客戶與營運: "客户与运营",
         個人效率: "个人效率",
         自動化串接: "自动化串接",
+        影音與剪片: "影音与剪辑",
+        排版與設計: "排版与设计",
       },
     },
     en: {
@@ -125,6 +129,8 @@
         客戶與營運: "Ops & Support",
         個人效率: "Productivity",
         自動化串接: "Automation",
+        影音與剪片: "Video & Audio",
+        排版與設計: "Design & Layout",
       },
     },
   };
@@ -143,6 +149,8 @@
     { tag: "自動化", re: /自動化|automation|排程|工作流|workflow/i },
     { tag: "Webhook", re: /webhook|事件驅動|event/i },
     { tag: "學習效率", re: /學習|簡報|研究|摘要|studying/i },
+    { tag: "剪片影音", re: /剪片|影片|字幕|配音|video|audio|ffmpeg|podcast/i },
+    { tag: "排版設計", re: /排版|設計|海報|介面|ui|ux|figma|canva|design|layout/i },
   ];
 
   const CATEGORIES = [
@@ -152,6 +160,8 @@
     "客戶與營運",
     "個人效率",
     "自動化串接",
+    "影音與剪片",
+    "排版與設計",
   ];
 
   const CATEGORY_CLASS_MAP = {
@@ -161,6 +171,8 @@
     客戶與營運: "cat-ops",
     個人效率: "cat-personal",
     自動化串接: "cat-automation",
+    影音與剪片: "cat-video",
+    排版與設計: "cat-design",
   };
 
   const POSTER_THEME_MAP = {
@@ -170,6 +182,8 @@
     客戶與營運: { cls: "poster-ops", icon: "shield", label: "OPS & SUPPORT" },
     個人效率: { cls: "poster-personal", icon: "bolt", label: "PRODUCTIVITY" },
     自動化串接: { cls: "poster-automation", icon: "nodes", label: "AUTOMATION FLOW" },
+    影音與剪片: { cls: "poster-video", icon: "film", label: "VIDEO & AUDIO" },
+    排版與設計: { cls: "poster-design", icon: "palette", label: "DESIGN & LAYOUT" },
   };
 
   const state = {
@@ -901,6 +915,10 @@
     } else if (iconType === "nodes") {
       addPath("M6 7h4v4H6zM14 4h4v4h-4zM14 14h4v4h-4z");
       addPath("M10 9h4M10 10l4 5");
+    } else if (iconType === "film") {
+      addPath("M4 5h16v14H4zM8 5v14M16 5v14M4 9h4M4 15h4M16 9h4M16 15h4");
+    } else if (iconType === "palette") {
+      addPath("M12 3a9 9 0 1 0 0 18h1.5a2.5 2.5 0 0 0 0-5H12a2 2 0 0 1 0-4h4.5A4.5 4.5 0 0 0 12 3z");
     } else {
       addPath("M13 2L4 14h7l-1 8 9-12h-7l1-8z");
     }

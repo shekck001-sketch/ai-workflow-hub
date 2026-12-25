@@ -677,6 +677,8 @@ h1 {
 .filter-pill.pill-writing.active { background: #ea580c; border-color: #ea580c; }
 .filter-pill.pill-ops.active { background: #0891b2; border-color: #0891b2; }
 .filter-pill.pill-personal.active { background: #475569; border-color: #475569; }
+.filter-pill.pill-video.active { background: #e11d48; border-color: #e11d48; }
+.filter-pill.pill-design.active { background: #db2777; border-color: #db2777; }
 
 .filter-count {
   font-size: 11.5px;
@@ -1124,6 +1126,12 @@ h1 {
 .poster-personal {
   background: linear-gradient(135deg, #475569 0%, #334155 100%);
 }
+.poster-video {
+  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+}
+.poster-design {
+  background: linear-gradient(135deg, #db2777 0%, #9d174d 100%);
+}
 
 /* Pin Body */
 .pin-body {
@@ -1344,6 +1352,16 @@ h1 {
   background: #475569;
   color: #ffffff;
   border-color: #475569;
+}
+.cat-video {
+  background: #e11d48;
+  color: #ffffff;
+  border-color: #e11d48;
+}
+.cat-design {
+  background: #db2777;
+  color: #ffffff;
+  border-color: #db2777;
 }
 
 .source-date {

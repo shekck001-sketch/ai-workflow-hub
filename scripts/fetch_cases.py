@@ -37,11 +37,13 @@ CATEGORIES = [
     "客戶與營運",
     "個人效率",
     "自動化串接",
+    "影音與剪片",
+    "排版與設計",
 ]
 
 MAX_CASES = 200
-MAX_PER_FEED = 6
-MAX_CANDIDATES = 18
+MAX_PER_FEED = 5
+MAX_CANDIDATES = 24
 HKT = timezone(timedelta(hours=8))
 
 OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
@@ -84,7 +86,7 @@ class BatchCardItem(BaseModel):
         default="個人效率",
         description=(
             "Exactly one category chosen from: 文書與會議, 內容與營銷, 數據與報表, "
-            "客戶與營運, 個人效率, 自動化串接."
+            "客戶與營運, 個人效率, 自動化串接, 影音與剪片, 排版與設計."
         ),
     )
     audience: str = Field(
@@ -746,13 +748,13 @@ def generate_cards_batch(
         f"你係一位熟悉香港職場效率工具嘅 AI 編輯。以下有 {len(candidates)} 篇最新嘅英文文章：\n\n"
         + "\n".join(lines)
         + f"\n\n請一次過完成兩件事：\n"
-        f"1. 從上面選出 {target_count} 篇「最實用、具體可落地嘅 AI 工作流或自動化應用案例」（盡量涵蓋唔同來源，避開純融資/人事/空泛評論）。\n"
+        f"1. 從上面選出 {target_count} 篇「最實用、具體可落地嘅 AI 工作流、影音剪片、排版設計或自動化應用案例」（盡量涵蓋唔同分類同來源，避開純融資/人事/空泛評論）。\n"
         "2. 將每一篇直接改寫成繁體中文（香港職場易讀語氣）結構化卡片。\n\n"
         "每張卡片嘅寫作要求：\n"
         "- source_index：對應上面清單嘅 0-based 整數編號（唔好重複）。\n"
         "- 必須使用「繁體中文」，語氣自然、精簡（香港職場用語如：工作流、範本、跟進、慳時間、一鍵、資訊、工具、自動串接、試算表；避免內地用語如：賦能、抓手、視頻、信息、閉環、拉齊）。\n"
         "- title：12–28 字，一眼睇明可以做咩。\n"
-        f"- category：必須從以下 6 個分類揀一個（原字照抄）：{categories_text}。\n"
+        f"- category：必須從以下 8 個分類揀一個（原字照抄）：{categories_text}。\n"
         "- audience：適合邊類香港職場角色（例如：行政、HR、項目經理、數碼營銷）。\n"
         "- pain_point：1–2 句講清楚平時做嘢遇到咩麻煩。\n"
         "- steps：恰好 3 個簡潔實戰步驟（唔好加「1.」「步驟一：」前綴）。\n"
