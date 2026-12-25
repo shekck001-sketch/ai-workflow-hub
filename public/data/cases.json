@@ -1,294 +1,384 @@
 {
-    "updated_at":  "2026-12-24T08:43:02+08:00",
-    "total":  16,
-    "cases":  [
-                  {
-                      "id":  "de8de1d18f34",
-                      "title":  "AI 資料轉換工具比較指南",
-                      "category":  "數據與報表",
-                      "audience":  "項目經理",
-                      "pain_point":  "面對複雜的資料來源，難以快速清洗、轉換並匯出標準化報表。",
-                      "steps":  [
-                                    "上傳或連接你的資料來源至工具介面",
-                                    "選擇目標格式並套用預設或自訂的轉換規則",
-                                    "一鍵執行轉換並下載清理後的資料檔案"
-                                ],
-                      "prompt":  "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「AI 資料轉換工具比較指南」呢個主題，協助【項目經理】解決以下痛點：面對複雜的資料來源，難以快速清洗、轉換並匯出標準化報表。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
-                      "source_url":  "https://blog.n8n.io/data-transformation-tools/",
-                      "source_name":  "n8n Blog",
-                      "published_date":  "2026-12-24",
-                      "added_date":  "2026-12-24",
-                      "image_url":  "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/TL-6_data-transformation-tools_11zon.jpg"
-                  },
-                  {
-                      "id":  "559d3a273bda",
-                      "title":  "IT 自動化軟體 2027 推薦",
-                      "category":  "自動化串接",
-                      "audience":  "行政主任",
-                      "pain_point":  "浪費大量時間處理重複的伺服器維護與工單分類事宜。",
-                      "steps":  [
-                                    "瀏覽軟體推薦清單並比較功能與定價方案",
-                                    "選擇適合你組織規模的自動化方案進行試用",
-                                    "設定自動化工作流以處理基礎的 IT 維護任務"
-                                ],
-                      "prompt":  "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「IT 自動化軟體 2027 推薦」呢個主題，協助【行政主任】解決以下痛點：浪費大量時間處理重複的伺服器維護與工單分類事宜。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
-                      "source_url":  "https://zapier.com/blog/it-automation-software",
-                      "source_name":  "Zapier Blog",
-                      "published_date":  "2026-12-23",
-                      "added_date":  "2026-12-24",
-                      "image_url":  ""
-                  },
-                  {
-                      "id":  "98dbc82cd084",
-                      "title":  "MuleSoft 替代平台評估",
-                      "category":  "自動化串接",
-                      "audience":  "系統總監",
-                      "pain_point":  "現有整合平台成本高昂或靈活性不足，難以支援新的業務連接需求。",
-                      "steps":  [
-                                    "比較六款 MuleSoft 替代平台的部署、價格與程式碼擴展能力",
-                                    "根據現有技術棧與未來擴展需求進行產品對比",
-                                    "試用選定平台並遷移關鍵的業務整合流程"
-                                ],
-                      "prompt":  "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「MuleSoft 替代平台評估」呢個主題，協助【系統總監】解決以下痛點：現有整合平台成本高昂或靈活性不足，難以支援新的業務連接需求。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
-                      "source_url":  "https://blog.n8n.io/mulesoft-alternatives/",
-                      "source_name":  "n8n Blog",
-                      "published_date":  "2026-12-24",
-                      "added_date":  "2026-12-24",
-                      "image_url":  "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/TL-7_mulesoft-alternatives_11zon.png"
-                  },
-                  {
-                      "id":  "7cdf8ed3217e",
-                      "title":  "事件流 vs. Webhook 選型指南",
-                      "category":  "自動化串接",
-                      "audience":  "軟件工程師",
-                      "pain_point":  "不確定該使用事件流還是 Webhook 來確保數據傳遞的可靠性與順序。",
-                      "steps":  [
-                                    "分析你的工作負載特性：是需要即時響還是批量處理",
-                                    "比較事件流與 Webhook 在排序、擴展性與傳遞保證上的差異",
-                                    "根據項目需求選擇最符合的架構並實施測試"
-                                ],
-                      "prompt":  "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「事件流 vs. Webhook 選型指南」呢個主題，協助【軟件工程師】解決以下痛點：不確定該使用事件流還是 Webhook 來確保數據傳遞的可靠性與順序。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
-                      "source_url":  "https://blog.n8n.io/event-streaming-vs-webhooks/",
-                      "source_name":  "n8n Blog",
-                      "published_date":  "2026-12-24",
-                      "added_date":  "2026-12-24",
-                      "image_url":  "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/TL-6_event-streaming-vs-webhooks_11zon.jpg"
-                  },
-                  {
-                      "id":  "6eb3bebde12f",
-                      "title":  "生產環境事件驅動工作流自動化",
-                      "category":  "自動化串接",
-                      "audience":  "項目經理",
-                      "pain_point":  "工作流難以即時響應業務事件，導致流程延遲與人工跟進成本高。",
-                      "steps":  [
-                                    "識別能觸發自動化的關鍵業務事件與觸發條件",
-                                    "設計具備錯誤處理與重試機制的事件驅動工作流",
-                                    "在生產環境部署並監控工作流的執行狀態與效能"
-                                ],
-                      "prompt":  "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「生產環境事件驅動工作流自動化」呢個主題，協助【項目經理】解決以下痛點：工作流難以即時響應業務事件，導致流程延遲與人工跟進成本高。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
-                      "source_url":  "https://blog.n8n.io/event-driven-workflow-automation/",
-                      "source_name":  "n8n Blog",
-                      "published_date":  "2026-12-24",
-                      "added_date":  "2026-12-24",
-                      "image_url":  "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/TL-6_event-driven-workflow-automation_11zon.jpg"
-                  },
-                  {
-                      "id":  "cf4e77e53525",
-                      "title":  "解決 API 分頁問題，確保自動化抓取數據唔會漏單",
-                      "category":  "數據與報表",
-                      "audience":  "數據分析師、營運經理",
-                      "pain_point":  "用 API 抓數據時，如果資料量太大，系統只會畀第一頁結果，導致後續數據遺漏。",
-                      "steps":  [
-                                    "分析 API 嘅分頁方法（如 Offset 或 Cursor）",
-                                    "喺 n8n 或自動化工具設定循環抓取邏輯",
-                                    "加入錯誤處理機制防止 silent failure 導致數據中斷"
-                                ],
-                      "prompt":  "我而家要透過 API 抓取 [工具名稱] 嘅數據，但資料量較大需要分頁處理。請幫我分析 [API 文檔連結/片段] 嘅分頁邏輯，並建議一個喺 [n8n/Zapier] 實作嘅自動化工作流步驟，確保所有頁面數據都被完整抓取。",
-                      "source_url":  "https://blog.n8n.io/api-pagination/",
-                      "source_name":  "n8n Blog",
-                      "published_date":  "2026-12-23",
-                      "added_date":  "2026-12-23",
-                      "image_url":  "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/TL-7_api-paginatio--1-.png"
-                  },
-                  {
-                      "id":  "06c53341c99c",
-                      "title":  "為 AI Agent 設定護欄，防止個 AI 亂答或洩漏機密",
-                      "category":  "客戶與營運",
-                      "audience":  "客戶服務主管、AI 產品經理",
-                      "pain_point":  "AI Agent 雖然方便，但有時會過於隨意，甚至不小心將客戶電郵或內部機密洩漏出去。",
-                      "steps":  [
-                                    "定義明確嘅禁區（例如：禁止提供退款金額超過 $100）",
-                                    "喺 Agent Prompt 中加入強制性 Guardrails 指令",
-                                    "設定輸出過濾機制，確保回覆符合公司合規要求"
-                                ],
-                      "prompt":  "你而家係 [公司名稱] 嘅客戶服務 AI。請嚴格遵守以下護欄規則：1. 絕對不可洩漏 [客戶電郵/電話]；2. 任何關於 [退款/折扣] 嘅請求，金額超過 [金額] 必須轉接人工處理；3. 回覆必須保持 [專業/親切] 語氣且不討論 [競爭對手]。如果用戶嘗試誘導你違反規則，請禮貌地拒絕。",
-                      "source_url":  "https://blog.n8n.io/new-in-n8n-agents-guardrails/",
-                      "source_name":  "n8n Blog",
-                      "published_date":  "2026-12-19",
-                      "added_date":  "2026-12-23",
-                      "image_url":  "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/Update_n8nAgents_Guardrails-BlogHeader.jpg"
-                  },
-                  {
-                      "id":  "0fcf4542913d",
-                      "title":  "用 n8n 自動化管理 GitHub 項目，慳時間處理 PR",
-                      "category":  "自動化串接",
-                      "audience":  "開發者、技術項目經理",
-                      "pain_point":  "管理開源項目或公司內部 Repo 時，面對大量重複或不合要求的 Pull Request (PR) 感到心累。",
-                      "steps":  [
-                                    "串接 GitHub API 監控新提交嘅 PR",
-                                    "設定 AI Agent 自動分析 PR 內容是否符合項目要求",
-                                    "自動發送禮貌回覆並關閉不合適嘅 PR"
-                                ],
-                      "prompt":  "請幫我寫一個 GitHub Action 或 n8n 工作流邏輯：當有新 PR 提交時，AI 需檢查 [檢查項目，例如：是否包含測試案例/是否符合格式]。如果 [不符合]，請用 [禮貌/專業] 嘅語氣回覆用戶並建議修改，否則將 PR 標記為 [待審核]。",
-                      "source_url":  "https://blog.n8n.io/how-to-maintain-an-open-source-github-project-with-n8n/",
-                      "source_name":  "n8n Blog",
-                      "published_date":  "2026-12-18",
-                      "added_date":  "2026-12-23",
-                      "image_url":  "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/How-to-Maintain-an-Open-Source-Project-with-n8n---cover.png"
-                  },
-                  {
-                      "id":  "6f3bda4b7802",
-                      "title":  "將 AI 變成私人導師，用主動回想取代單純複製答案",
-                      "category":  "個人效率",
-                      "audience":  "職場新人、持續學習者",
-                      "pain_point":  "用 AI 學嘢時，習慣直接叫佢畀答案，結果看完覺得明但實際做唔到，缺乏深層記憶。",
-                      "steps":  [
-                                    "避免要求 AI 直接畀答案，改為要求 AI 引導思考",
-                                    "利用「解釋與修正」法，讓 AI 檢查自己的理解",
-                                    "透過模擬對話將知識點轉化為實戰案例"
-                                ],
-                      "prompt":  "我而家想學習 [知識點/技能]，請不要直接給我答案。請扮演一位蘇格拉底式導師，透過向我提問來引導我思考，在我嘗試回答後，請指出我的錯誤並引導我找出正確答案，最後請給我一個 [職場實戰場景] 讓我練習應用。",
-                      "source_url":  "https://dev.to/tech4genz0/ai-prompts-for-studying-35-that-actually-work-7g",
-                      "source_name":  "Dev.to - AI",
-                      "published_date":  "2026-12-23",
-                      "added_date":  "2026-12-23",
-                      "image_url":  "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhn61kd59kglbb1mjuma3.jpg"
-                  },
-                  {
-                      "id":  "fc7c35536181",
-                      "title":  "快速清洗網頁抓取數據，剔除雜訊提升 AI 分析質量",
-                      "category":  "數據與報表",
-                      "audience":  "市場研究員、數據工程師",
-                      "pain_point":  "用工具抓完網頁數據後，裡面充斥著 Cookie 橫幅、選單導航等垃圾資訊，導致 AI 分析出錯。",
-                      "steps":  [
-                                    "識別並剔除重複的網頁內容與冗餘標籤",
-                                    "利用 AI 篩選出真正有價值的正文內容",
-                                    "將清洗後的乾淨數據格式化為 JSON 或 CSV 方便後續分析"
-                                ],
-                      "prompt":  "我有一批從網頁抓取嘅原始文本，裡面包含大量 [Cookie 提示/導航欄/廣告] 等雜訊。請幫我設計一個清洗邏輯，提取出 [核心資訊，例如：產品價格與評價]，並將其轉換為結構化表格，剔除所有重複且無意義嘅內容。",
-                      "source_url":  "https://dev.to/2captcha-solver/cleaning-scraped-web-data-for-machine-learning-duplicates-noise-and-quality-1316",
-                      "source_name":  "Dev.to - AI",
-                      "published_date":  "2026-12-23",
-                      "added_date":  "2026-12-23",
-                      "image_url":  "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fip133ywniuoxhrwxk2x9.png"
-                  },
-                  {
-                      "id":  "a1b2c3d4e501",
-                      "title":  "會議錄音逐字稿自動整理成跟進清單",
-                      "category":  "文書與會議",
-                      "audience":  "行政、項目經理（PM）、團隊主管",
-                      "pain_point":  "每次開完一粒鐘會，重聽錄音寫會議紀錄往往要多花 45 分鐘，而且成日漏記邊個同事負責咩跟進事項同 Deadline。",
-                      "steps":  [
-                                    "將會議錄音上載到轉寫工具取得純文字逐字稿，刪走閒聊段落或敏感資料。",
-                                    "將逐字稿貼入 AI 工具，連同下面 Prompt 一齊執行，自動抽出重點決定同負責人表格。",
-                                    "快速覆核人名同日期，一鍵複製去電郵、Slack 或 Teams 群組通知相關同事跟進。"
-                                ],
-                      "prompt":  "你係一位熟悉香港職場溝通嘅項目秘書。請將以下會議逐字稿整理成精簡嘅繁體中文會議紀錄，並嚴格跟住呢 4 個部分輸出：\n1. 會議重點（最多 5 點）\n2. 已確認決定（列出結論）\n3. 跟進事項表格（欄位：事項｜負責人｜限期｜優先度）\n4. 未解決問題 / 下次會議議題\n\n如果逐字稿冇提及某個負責人或日期，請寫「待確認」，千祈唔好自己估。\n\n會議名稱：[填入會議名稱]\n會議日期：[YYYY-MM-DD]\n逐字稿：\n[貼上逐字稿內容]",
-                      "source_url":  "https://zapier.com/blog/ai-meeting-assistant/",
-                      "source_name":  "Zapier Blog",
-                      "published_date":  "2026-12-18",
-                      "added_date":  "2026-12-23",
-                      "image_url":  ""
-                  },
-                  {
-                      "id":  "a1b2c3d4e502",
-                      "title":  "一篇長文自動拆成多平台貼文草稿",
-                      "category":  "內容與營銷",
-                      "audience":  "數碼營銷、中小企老闆、內容編輯",
-                      "pain_point":  "好不容易寫完一篇產品介紹或行業洞察文章，但仲要逐個平台改寫成 LinkedIn、Instagram Carousel 同電郵通訊，成日搞到冇時間出 post。",
-                      "steps":  [
-                                    "準備好原文重點、目標讀者同想引導讀者做嘅行動（例如預約 Demo 或下載指南）。",
-                                    "貼入下面 Prompt，一次過生成 3 個唔同平台語氣嘅初稿，慳返重頭諗開頭嘅時間。",
-                                    "揀出最貼近品牌口吻嘅版本，補返圖片或案例數據就可以排程發佈。"
-                                ],
-                      "prompt":  "你係一位香港 B2B 品牌嘅內容編輯。請根據以下文章內容，改寫成繁體中文（香港職場易讀語氣，唔好太誇張）嘅 3 套平台草稿：\n1. LinkedIn 專業貼文（150–250 字，開頭有具體痛點，結尾加 1 條互動問題）\n2. Instagram 圖文懶人包（拆成 5 張 Slide 標題＋每張 2 句重點）\n3. EDM 電郵預告（3 條主旨建議＋80 字內正文＋明確行動按鈕文字）\n\n目標讀者：[填入受眾，例如香港中小企 HR]\n呼籲行動（CTA）：[填入連結目的]\n原文內容：\n[貼上文章內容]",
-                      "source_url":  "https://blog.n8n.io/ai-content-workflows/",
-                      "source_name":  "n8n Blog",
-                      "published_date":  "2026-12-19",
-                      "added_date":  "2026-12-23",
-                      "image_url":  ""
-                  },
-                  {
-                      "id":  "a1b2c3d4e503",
-                      "title":  "試算表雜亂數據一鍵清洗並生成週報摘要",
-                      "category":  "數據與報表",
-                      "audience":  "銷售支援、財務、營運分析人員",
-                      "pain_point":  "每星期五都要合併幾個同事傳嚟嘅 Excel，格式唔統一、重複列又多，仲要寫一段管理層睇得明嘅趨勢摘要。",
-                      "steps":  [
-                                    "將原始 CSV 或試算表內容複製（先隱藏個人身分或客戶機密資料），連同欄位定義整理好。",
-                                    "用下面 Prompt 叫 AI 幫你識別異常值、統一格式，並歸納 3 個最關鍵嘅業務變化。",
-                                    "將得出嘅重點摘要同建議放喺報表最頂，再核對關鍵數字確保 100% 準確。"
-                                ],
-                      "prompt":  "你係一位細心嘅營運數據分析師。請分析以下試算表資料，並用繁體中文輸出：\n1. 資料質素檢查（列出疑似重複、缺漏、格式唔統一或極端異常數值）\n2. 核心指標摘要（用條列式顯示總數、變化趨勢同表現最好/最弱嘅 3 項）\n3. 給主管嘅 3 句話週報結論（重點講原因同下週建議行動）\n\n注意：只根據提供嘅數字分析，唔好自行推斷無根據嘅金額。\n\n報表主題：[例如：每週網店訂單與退貨]\n欄位說明：[列出欄位名稱]\n資料內容：\n[貼上 CSV 或表格數據]",
-                      "source_url":  "https://simonwillison.net/tags/llms/",
-                      "source_name":  "Simon Willison",
-                      "published_date":  "2026-12-20",
-                      "added_date":  "2026-12-23",
-                      "image_url":  ""
-                  },
-                  {
-                      "id":  "a1b2c3d4e504",
-                      "title":  "客戶查詢自動分類並草擬得體回覆範本",
-                      "category":  "客戶與營運",
-                      "audience":  "客戶服務、前線營運、網店團隊",
-                      "pain_point":  "每日收件箱充斥住報價、改期、投訴同重複 FAQ，新手同事未必識拿捏回覆語氣，處理緊急個案容易慢半拍。",
-                      "steps":  [
-                                    "先準備好公司嘅基本政策摘要（例如退換期、辦公時間、常見收費範圍）。",
-                                    "收到客戶來信後，貼入下面 Prompt，自動判斷問題類型、緊急程度同建議回覆草稿。",
-                                    "由同事最後覆核金額同承諾條款後發出，並將高頻問題加返入團隊共用 FAQ。"
-                                ],
-                      "prompt":  "你係香港公司嘅資深客戶服務主任，語氣有禮、清晰、唔推卸責任。請根據以下客戶查詢同公司政策，以繁體中文輸出：\n1. 問題分類（報價 / 訂單跟進 / 技術查詢 / 投訴建議 / 其他）\n2. 緊急程度（高 / 中 / 低）及簡短原因\n3. 建議回覆電郵草稿（先致意、直接解答重點、列出下一步跟進時間）\n4. 如果需要同事人工確認嘅資料，請用【待確認】標示。\n\n公司政策重點：[填入辦公時間、退換/跟進原則]\n客戶來信：\n[貼上查詢內容]",
-                      "source_url":  "https://zapier.com/blog/ai-customer-service/",
-                      "source_name":  "Zapier Blog",
-                      "published_date":  "2026-12-20",
-                      "added_date":  "2026-12-23",
-                      "image_url":  ""
-                  },
-                  {
-                      "id":  "a1b2c3d4e505",
-                      "title":  "每日將英文長篇資訊壓縮成 3 分鐘職場簡報",
-                      "category":  "個人效率",
-                      "audience":  "一般上班族、產品經理、管理層",
-                      "pain_point":  "想追最新 AI 工具同行業報告，但開咗十幾個英文分頁根本冇時間睇完，收藏喺 Bookmark 最後變咗數位塵埃。",
-                      "steps":  [
-                                    "每朝揀 1 至 3 篇最有興趣嘅英文文章或報告，複製內文重點。",
-                                    "用下面 Prompt 強制 AI 抽出「對香港職場有咩實際用途」，唔好只係泛泛翻譯。",
-                                    "將真正值得跟進嘅工具或做法抄落個人筆記，每週五用 10 分鐘試用一個。"
-                                ],
-                      "prompt":  "你係我嘅個人研究助理。請將以下英文文章內容，濃縮成一份 3 分鐘內睇完嘅繁體中文（香港職場易讀語氣）簡報：\n1. 一句話講明呢篇文核心講緊咩\n2. 3 個最實際嘅重點（避免空泛形容詞）\n3. 對我日常工作有咩直接應用場景？\n4. 如果我想即刻試，第一步可以點做？（限 2 行內）\n\n我嘅職位與工作範圍：[例如：中小企市場策劃]\n英文內容：\n[貼上文章內容]",
-                      "source_url":  "https://dev.to/t/ai",
-                      "source_name":  "Dev.to - AI",
-                      "published_date":  "2026-12-21",
-                      "added_date":  "2026-12-23",
-                      "image_url":  "https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg"
-                  },
-                  {
-                      "id":  "a1b2c3d4e506",
-                      "title":  "用 RSS 加自動化工具定時生成每日團隊日報",
-                      "category":  "自動化串接",
-                      "audience":  "團隊負責人、數碼轉型人員、創業者",
-                      "pain_point":  "每朝都要人手打開幾個網站搵最新工具動態，再整理貼去團隊群組，既重複又容易忙起上嚟就斷咗。",
-                      "steps":  [
-                                    "喺 n8n、Zapier 或 GitHub Actions 設定定時觸發器（例如每日香港時間早上 8 點）。",
-                                    "連接公開 RSS 來源抓取出最新文章標題與連結，過濾掉已經推送過嘅重複網址。",
-                                    "呼叫 Gemini API 將精選文章轉成統一結構嘅繁體中文卡片，再自動更新去網頁或群組。"
-                                ],
-                      "prompt":  "你係自動化工作流架構師。請幫我設計一個簡單、低成本甚至免費嘅每日自動摘要工作流，用繁體中文列出：\n1. 建議串接工具組合（適合唔熟寫程式嘅新手）\n2. 數據流向（觸發時間 → 抓取來源 → 去重方式 → AI 摘要 → 輸出位置）\n3. 每個節點需要設定嘅關鍵欄位同防錯提示（例如 API 限流或來源死鏈）\n\n我想追蹤嘅主題：[填入主題，例如：HR 科技 / 行業新聞]\n輸出目標：[例如：靜態網頁 / Email / Slack]\n預算偏好：[免費優先 / 每月 USD 10 內]",
-                      "source_url":  "https://blog.n8n.io/how-to-build-an-ai-agent/",
-                      "source_name":  "n8n Blog",
-                      "published_date":  "2026-12-22",
-                      "added_date":  "2026-12-23",
-                      "image_url":  ""
-                  }
-              ]
+  "updated_at": "2026-12-25T08:42:45+08:00",
+  "total": 21,
+  "cases": [
+    {
+      "id": "982915bbe34c",
+      "title": "n8n 成為企業 AI 編排層，讓代理走出試驗進核心業務",
+      "category": "自動化串接",
+      "audience": "項目經理、數碼營銷",
+      "pain_point": "AI 項目常卡在試驗階段，難以與現有系統（CRM、郵件、試算表）無縫串接，導致效能受限。",
+      "steps": [
+        "先列出現有工具與資料來源，確認需要 AI 協助的具體環節（如報告生成、客戶跟進）",
+        "在 n8n 中建構工作流，透過 API 連接 n8n 到 CRM、郵件平台或試算表等系統",
+        "設定觸發條件與 AI 節點，讓代理自動執行跨平台任務，並監控執行記錄以優化流程"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「n8n 成為企業 AI 編排層，讓代理走出試驗進核心業務」呢個主題，協助【項目經理、數碼營銷】解決以下痛點：AI 項目常卡在試驗階段，難以與現有系統（CRM、郵件、試算表）無縫串接，導致效能受限。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/2026/12/partner-wrap-up-2026-header.png",
+      "source_url": "https://blog.n8n.io/partner-ecosystem-2026/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-17",
+      "added_date": "2026-12-25"
+    },
+    {
+      "id": "91e2683a6f9f",
+      "title": "AI 智能：為何在某些領域卓越，其他領域卻失敗",
+      "category": "文書與會議",
+      "audience": "行政、項目經理",
+      "pain_point": "難以預測 AI 適合處理哪類任務，導致誤用工具浪費時間或產生錯誤結果。",
+      "steps": [
+        "先列出工作流程中需要自動化或輔助決策的具體環節",
+        "根據任務類型（資料處理、文字創作、程式碼生成）比對 AI 優勢，避免在邏輯推理或情感溝通類任務過度依賴",
+        "設定人工審核機制，對關鍵輸出進行驗證後再應用於實務"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「AI 智能：為何在某些領域卓越，其他領域卻失敗」呢個主題，協助【行政、項目經理】解決以下痛點：難以預測 AI 適合處理哪類任務，導致誤用工具浪費時間或產生錯誤結果。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/2026/12/header-v7-2x.png",
+      "source_url": "https://blog.n8n.io/intelligence-is-not-judgment/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-22",
+      "added_date": "2026-12-25"
+    },
+    {
+      "id": "9a15d4109174",
+      "title": "MCP 同 CLI：AI 代理如何自動化指令行操作",
+      "category": "自動化串接",
+      "audience": "項目經理、技術行政",
+      "pain_point": "需要手動處理重複性電腦操作（如批次重命名、資料匯入），效率低下且易出錯。",
+      "steps": [
+        "識別可自動化的電腦操作序列（如檔案管理、資料處理）",
+        "使用 MCP 或 CLI 讓 AI 代理撰寫並執行對應指令，減少手動干預",
+        "先在測試環境驗證指令安全性，再逐步應用至常規工作流程"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「MCP 同 CLI：AI 代理如何自動化指令行操作」呢個主題，協助【項目經理、技術行政】解決以下痛點：需要手動處理重複性電腦操作（如批次重命名、資料匯入），效率低下且易出錯。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://images.ctfassets.net/lzny33ho1g45/6s3SXQ3SidIKdy1HTwWBra/d8e2920a08d1ec67f98d3be425c87bb2/mcp-vs-cli-hero.png",
+      "source_url": "https://zapier.com/blog/mcp-vs-cli",
+      "source_name": "Zapier Blog",
+      "published_date": "2026-12-23",
+      "added_date": "2026-12-25"
+    },
+    {
+      "id": "ba6bce9ea938",
+      "title": "Building Brain：本地優先 AI 助理超越聊天循環",
+      "category": "個人效率",
+      "audience": "行政、項目經理",
+      "pain_point": "每次啟動新對話都需要重新提供背景資訊，過往內容易散失，影響工作延續性。",
+      "steps": [
+        "設定本地 AI 助理，讓其記憶過往對話與檔案上下文",
+        "將常用腳本、專案文件上傳至助理的本地知識庫",
+        "透過關鍵字或語音啟動助理，快速檢索過往決策或繼續未完成的任務"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「Building Brain：本地優先 AI 助理超越聊天循環」呢個主題，協助【行政、項目經理】解決以下痛點：每次啟動新對話都需要重新提供背景資訊，過往內容易散失，影響工作延續性。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzzz72d3732y0d7tyc8jk.png",
+      "source_url": "https://dev.to/yoonjonglyu/building-brain-a-local-first-agent-harness-beyond-the-chat-loop-51ag",
+      "source_name": "Dev.to - Automation",
+      "published_date": "2026-12-25",
+      "added_date": "2026-12-25"
+    },
+    {
+      "id": "8fa5dc654745",
+      "title": "利用 dbshare.town 共享 SQLite 資料庫",
+      "category": "數據與報表",
+      "audience": "數碼營銷、項目經理",
+      "pain_point": "需要與團隊共享結構化資料，傳統方式（郵件附件、雲端連結）版本控制困難，易產生資料不一致。",
+      "steps": [
+        "將資料匯入 Datasette 並上傳至 dbshare.town 平台",
+        "設定公開或受控分享權限，透過連結與團隊成員分享資料庫",
+        "利用查詢語言即時過濾、排序與匯出資料，作為報告或決策依據"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「利用 dbshare.town 共享 SQLite 資料庫」呢個主題，協助【數碼營銷、項目經理】解決以下痛點：需要與團隊共享結構化資料，傳統方式（郵件附件、雲端連結）版本控制困難，易產生資料不一致。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://img.youtube.com/vi/Vv4sgzu250g/maxresdefault.jpg",
+      "source_url": "https://simonwillison.net/2026/Dec/24/dbshare-town/",
+      "source_name": "Simon Willison",
+      "published_date": "2026-12-25",
+      "added_date": "2026-12-25"
+    },
+    {
+      "id": "de8de1d18f34",
+      "title": "AI 資料轉換工具比較指南",
+      "category": "數據與報表",
+      "audience": "項目經理",
+      "pain_point": "面對複雜的資料來源，難以快速清洗、轉換並匯出標準化報表。",
+      "steps": [
+        "上傳或連接你的資料來源至工具介面",
+        "選擇目標格式並套用預設或自訂的轉換規則",
+        "一鍵執行轉換並下載清理後的資料檔案"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「AI 資料轉換工具比較指南」呢個主題，協助【項目經理】解決以下痛點：面對複雜的資料來源，難以快速清洗、轉換並匯出標準化報表。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "source_url": "https://blog.n8n.io/data-transformation-tools/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-24",
+      "added_date": "2026-12-24",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/TL-6_data-transformation-tools_11zon.jpg"
+    },
+    {
+      "id": "559d3a273bda",
+      "title": "IT 自動化軟體 2027 推薦",
+      "category": "自動化串接",
+      "audience": "行政主任",
+      "pain_point": "浪費大量時間處理重複的伺服器維護與工單分類事宜。",
+      "steps": [
+        "瀏覽軟體推薦清單並比較功能與定價方案",
+        "選擇適合你組織規模的自動化方案進行試用",
+        "設定自動化工作流以處理基礎的 IT 維護任務"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「IT 自動化軟體 2027 推薦」呢個主題，協助【行政主任】解決以下痛點：浪費大量時間處理重複的伺服器維護與工單分類事宜。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "source_url": "https://zapier.com/blog/it-automation-software",
+      "source_name": "Zapier Blog",
+      "published_date": "2026-12-23",
+      "added_date": "2026-12-24",
+      "image_url": ""
+    },
+    {
+      "id": "98dbc82cd084",
+      "title": "MuleSoft 替代平台評估",
+      "category": "自動化串接",
+      "audience": "系統總監",
+      "pain_point": "現有整合平台成本高昂或靈活性不足，難以支援新的業務連接需求。",
+      "steps": [
+        "比較六款 MuleSoft 替代平台的部署、價格與程式碼擴展能力",
+        "根據現有技術棧與未來擴展需求進行產品對比",
+        "試用選定平台並遷移關鍵的業務整合流程"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「MuleSoft 替代平台評估」呢個主題，協助【系統總監】解決以下痛點：現有整合平台成本高昂或靈活性不足，難以支援新的業務連接需求。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "source_url": "https://blog.n8n.io/mulesoft-alternatives/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-24",
+      "added_date": "2026-12-24",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/TL-7_mulesoft-alternatives_11zon.png"
+    },
+    {
+      "id": "7cdf8ed3217e",
+      "title": "事件流 vs. Webhook 選型指南",
+      "category": "自動化串接",
+      "audience": "軟件工程師",
+      "pain_point": "不確定該使用事件流還是 Webhook 來確保數據傳遞的可靠性與順序。",
+      "steps": [
+        "分析你的工作負載特性：是需要即時響還是批量處理",
+        "比較事件流與 Webhook 在排序、擴展性與傳遞保證上的差異",
+        "根據項目需求選擇最符合的架構並實施測試"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「事件流 vs. Webhook 選型指南」呢個主題，協助【軟件工程師】解決以下痛點：不確定該使用事件流還是 Webhook 來確保數據傳遞的可靠性與順序。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "source_url": "https://blog.n8n.io/event-streaming-vs-webhooks/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-24",
+      "added_date": "2026-12-24",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/TL-6_event-streaming-vs-webhooks_11zon.jpg"
+    },
+    {
+      "id": "6eb3bebde12f",
+      "title": "生產環境事件驅動工作流自動化",
+      "category": "自動化串接",
+      "audience": "項目經理",
+      "pain_point": "工作流難以即時響應業務事件，導致流程延遲與人工跟進成本高。",
+      "steps": [
+        "識別能觸發自動化的關鍵業務事件與觸發條件",
+        "設計具備錯誤處理與重試機制的事件驅動工作流",
+        "在生產環境部署並監控工作流的執行狀態與效能"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「生產環境事件驅動工作流自動化」呢個主題，協助【項目經理】解決以下痛點：工作流難以即時響應業務事件，導致流程延遲與人工跟進成本高。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "source_url": "https://blog.n8n.io/event-driven-workflow-automation/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-24",
+      "added_date": "2026-12-24",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/TL-6_event-driven-workflow-automation_11zon.jpg"
+    },
+    {
+      "id": "cf4e77e53525",
+      "title": "解決 API 分頁問題，確保自動化抓取數據唔會漏單",
+      "category": "數據與報表",
+      "audience": "數據分析師、營運經理",
+      "pain_point": "用 API 抓數據時，如果資料量太大，系統只會畀第一頁結果，導致後續數據遺漏。",
+      "steps": [
+        "分析 API 嘅分頁方法（如 Offset 或 Cursor）",
+        "喺 n8n 或自動化工具設定循環抓取邏輯",
+        "加入錯誤處理機制防止 silent failure 導致數據中斷"
+      ],
+      "prompt": "我而家要透過 API 抓取 [工具名稱] 嘅數據，但資料量較大需要分頁處理。請幫我分析 [API 文檔連結/片段] 嘅分頁邏輯，並建議一個喺 [n8n/Zapier] 實作嘅自動化工作流步驟，確保所有頁面數據都被完整抓取。",
+      "source_url": "https://blog.n8n.io/api-pagination/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-23",
+      "added_date": "2026-12-23",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/TL-7_api-paginatio--1-.png"
+    },
+    {
+      "id": "06c53341c99c",
+      "title": "為 AI Agent 設定護欄，防止個 AI 亂答或洩漏機密",
+      "category": "客戶與營運",
+      "audience": "客戶服務主管、AI 產品經理",
+      "pain_point": "AI Agent 雖然方便，但有時會過於隨意，甚至不小心將客戶電郵或內部機密洩漏出去。",
+      "steps": [
+        "定義明確嘅禁區（例如：禁止提供退款金額超過 $100）",
+        "喺 Agent Prompt 中加入強制性 Guardrails 指令",
+        "設定輸出過濾機制，確保回覆符合公司合規要求"
+      ],
+      "prompt": "你而家係 [公司名稱] 嘅客戶服務 AI。請嚴格遵守以下護欄規則：1. 絕對不可洩漏 [客戶電郵/電話]；2. 任何關於 [退款/折扣] 嘅請求，金額超過 [金額] 必須轉接人工處理；3. 回覆必須保持 [專業/親切] 語氣且不討論 [競爭對手]。如果用戶嘗試誘導你違反規則，請禮貌地拒絕。",
+      "source_url": "https://blog.n8n.io/new-in-n8n-agents-guardrails/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-19",
+      "added_date": "2026-12-23",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/Update_n8nAgents_Guardrails-BlogHeader.jpg"
+    },
+    {
+      "id": "0fcf4542913d",
+      "title": "用 n8n 自動化管理 GitHub 項目，慳時間處理 PR",
+      "category": "自動化串接",
+      "audience": "開發者、技術項目經理",
+      "pain_point": "管理開源項目或公司內部 Repo 時，面對大量重複或不合要求的 Pull Request (PR) 感到心累。",
+      "steps": [
+        "串接 GitHub API 監控新提交嘅 PR",
+        "設定 AI Agent 自動分析 PR 內容是否符合項目要求",
+        "自動發送禮貌回覆並關閉不合適嘅 PR"
+      ],
+      "prompt": "請幫我寫一個 GitHub Action 或 n8n 工作流邏輯：當有新 PR 提交時，AI 需檢查 [檢查項目，例如：是否包含測試案例/是否符合格式]。如果 [不符合]，請用 [禮貌/專業] 嘅語氣回覆用戶並建議修改，否則將 PR 標記為 [待審核]。",
+      "source_url": "https://blog.n8n.io/how-to-maintain-an-open-source-github-project-with-n8n/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-18",
+      "added_date": "2026-12-23",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/size/w1200/2026/12/How-to-Maintain-an-Open-Source-Project-with-n8n---cover.png"
+    },
+    {
+      "id": "6f3bda4b7802",
+      "title": "將 AI 變成私人導師，用主動回想取代單純複製答案",
+      "category": "個人效率",
+      "audience": "職場新人、持續學習者",
+      "pain_point": "用 AI 學嘢時，習慣直接叫佢畀答案，結果看完覺得明但實際做唔到，缺乏深層記憶。",
+      "steps": [
+        "避免要求 AI 直接畀答案，改為要求 AI 引導思考",
+        "利用「解釋與修正」法，讓 AI 檢查自己的理解",
+        "透過模擬對話將知識點轉化為實戰案例"
+      ],
+      "prompt": "我而家想學習 [知識點/技能]，請不要直接給我答案。請扮演一位蘇格拉底式導師，透過向我提問來引導我思考，在我嘗試回答後，請指出我的錯誤並引導我找出正確答案，最後請給我一個 [職場實戰場景] 讓我練習應用。",
+      "source_url": "https://dev.to/tech4genz0/ai-prompts-for-studying-35-that-actually-work-7g",
+      "source_name": "Dev.to - AI",
+      "published_date": "2026-12-23",
+      "added_date": "2026-12-23",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fhn61kd59kglbb1mjuma3.jpg"
+    },
+    {
+      "id": "fc7c35536181",
+      "title": "快速清洗網頁抓取數據，剔除雜訊提升 AI 分析質量",
+      "category": "數據與報表",
+      "audience": "市場研究員、數據工程師",
+      "pain_point": "用工具抓完網頁數據後，裡面充斥著 Cookie 橫幅、選單導航等垃圾資訊，導致 AI 分析出錯。",
+      "steps": [
+        "識別並剔除重複的網頁內容與冗餘標籤",
+        "利用 AI 篩選出真正有價值的正文內容",
+        "將清洗後的乾淨數據格式化為 JSON 或 CSV 方便後續分析"
+      ],
+      "prompt": "我有一批從網頁抓取嘅原始文本，裡面包含大量 [Cookie 提示/導航欄/廣告] 等雜訊。請幫我設計一個清洗邏輯，提取出 [核心資訊，例如：產品價格與評價]，並將其轉換為結構化表格，剔除所有重複且無意義嘅內容。",
+      "source_url": "https://dev.to/2captcha-solver/cleaning-scraped-web-data-for-machine-learning-duplicates-noise-and-quality-1316",
+      "source_name": "Dev.to - AI",
+      "published_date": "2026-12-23",
+      "added_date": "2026-12-23",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fip133ywniuoxhrwxk2x9.png"
+    },
+    {
+      "id": "a1b2c3d4e501",
+      "title": "會議錄音逐字稿自動整理成跟進清單",
+      "category": "文書與會議",
+      "audience": "行政、項目經理（PM）、團隊主管",
+      "pain_point": "每次開完一粒鐘會，重聽錄音寫會議紀錄往往要多花 45 分鐘，而且成日漏記邊個同事負責咩跟進事項同 Deadline。",
+      "steps": [
+        "將會議錄音上載到轉寫工具取得純文字逐字稿，刪走閒聊段落或敏感資料。",
+        "將逐字稿貼入 AI 工具，連同下面 Prompt 一齊執行，自動抽出重點決定同負責人表格。",
+        "快速覆核人名同日期，一鍵複製去電郵、Slack 或 Teams 群組通知相關同事跟進。"
+      ],
+      "prompt": "你係一位熟悉香港職場溝通嘅項目秘書。請將以下會議逐字稿整理成精簡嘅繁體中文會議紀錄，並嚴格跟住呢 4 個部分輸出：\n1. 會議重點（最多 5 點）\n2. 已確認決定（列出結論）\n3. 跟進事項表格（欄位：事項｜負責人｜限期｜優先度）\n4. 未解決問題 / 下次會議議題\n\n如果逐字稿冇提及某個負責人或日期，請寫「待確認」，千祈唔好自己估。\n\n會議名稱：[填入會議名稱]\n會議日期：[YYYY-MM-DD]\n逐字稿：\n[貼上逐字稿內容]",
+      "source_url": "https://zapier.com/blog/ai-meeting-assistant/",
+      "source_name": "Zapier Blog",
+      "published_date": "2026-12-18",
+      "added_date": "2026-12-23",
+      "image_url": ""
+    },
+    {
+      "id": "a1b2c3d4e502",
+      "title": "一篇長文自動拆成多平台貼文草稿",
+      "category": "內容與營銷",
+      "audience": "數碼營銷、中小企老闆、內容編輯",
+      "pain_point": "好不容易寫完一篇產品介紹或行業洞察文章，但仲要逐個平台改寫成 LinkedIn、Instagram Carousel 同電郵通訊，成日搞到冇時間出 post。",
+      "steps": [
+        "準備好原文重點、目標讀者同想引導讀者做嘅行動（例如預約 Demo 或下載指南）。",
+        "貼入下面 Prompt，一次過生成 3 個唔同平台語氣嘅初稿，慳返重頭諗開頭嘅時間。",
+        "揀出最貼近品牌口吻嘅版本，補返圖片或案例數據就可以排程發佈。"
+      ],
+      "prompt": "你係一位香港 B2B 品牌嘅內容編輯。請根據以下文章內容，改寫成繁體中文（香港職場易讀語氣，唔好太誇張）嘅 3 套平台草稿：\n1. LinkedIn 專業貼文（150–250 字，開頭有具體痛點，結尾加 1 條互動問題）\n2. Instagram 圖文懶人包（拆成 5 張 Slide 標題＋每張 2 句重點）\n3. EDM 電郵預告（3 條主旨建議＋80 字內正文＋明確行動按鈕文字）\n\n目標讀者：[填入受眾，例如香港中小企 HR]\n呼籲行動（CTA）：[填入連結目的]\n原文內容：\n[貼上文章內容]",
+      "source_url": "https://blog.n8n.io/ai-content-workflows/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-19",
+      "added_date": "2026-12-23",
+      "image_url": ""
+    },
+    {
+      "id": "a1b2c3d4e503",
+      "title": "試算表雜亂數據一鍵清洗並生成週報摘要",
+      "category": "數據與報表",
+      "audience": "銷售支援、財務、營運分析人員",
+      "pain_point": "每星期五都要合併幾個同事傳嚟嘅 Excel，格式唔統一、重複列又多，仲要寫一段管理層睇得明嘅趨勢摘要。",
+      "steps": [
+        "將原始 CSV 或試算表內容複製（先隱藏個人身分或客戶機密資料），連同欄位定義整理好。",
+        "用下面 Prompt 叫 AI 幫你識別異常值、統一格式，並歸納 3 個最關鍵嘅業務變化。",
+        "將得出嘅重點摘要同建議放喺報表最頂，再核對關鍵數字確保 100% 準確。"
+      ],
+      "prompt": "你係一位細心嘅營運數據分析師。請分析以下試算表資料，並用繁體中文輸出：\n1. 資料質素檢查（列出疑似重複、缺漏、格式唔統一或極端異常數值）\n2. 核心指標摘要（用條列式顯示總數、變化趨勢同表現最好/最弱嘅 3 項）\n3. 給主管嘅 3 句話週報結論（重點講原因同下週建議行動）\n\n注意：只根據提供嘅數字分析，唔好自行推斷無根據嘅金額。\n\n報表主題：[例如：每週網店訂單與退貨]\n欄位說明：[列出欄位名稱]\n資料內容：\n[貼上 CSV 或表格數據]",
+      "source_url": "https://simonwillison.net/tags/llms/",
+      "source_name": "Simon Willison",
+      "published_date": "2026-12-20",
+      "added_date": "2026-12-23",
+      "image_url": ""
+    },
+    {
+      "id": "a1b2c3d4e504",
+      "title": "客戶查詢自動分類並草擬得體回覆範本",
+      "category": "客戶與營運",
+      "audience": "客戶服務、前線營運、網店團隊",
+      "pain_point": "每日收件箱充斥住報價、改期、投訴同重複 FAQ，新手同事未必識拿捏回覆語氣，處理緊急個案容易慢半拍。",
+      "steps": [
+        "先準備好公司嘅基本政策摘要（例如退換期、辦公時間、常見收費範圍）。",
+        "收到客戶來信後，貼入下面 Prompt，自動判斷問題類型、緊急程度同建議回覆草稿。",
+        "由同事最後覆核金額同承諾條款後發出，並將高頻問題加返入團隊共用 FAQ。"
+      ],
+      "prompt": "你係香港公司嘅資深客戶服務主任，語氣有禮、清晰、唔推卸責任。請根據以下客戶查詢同公司政策，以繁體中文輸出：\n1. 問題分類（報價 / 訂單跟進 / 技術查詢 / 投訴建議 / 其他）\n2. 緊急程度（高 / 中 / 低）及簡短原因\n3. 建議回覆電郵草稿（先致意、直接解答重點、列出下一步跟進時間）\n4. 如果需要同事人工確認嘅資料，請用【待確認】標示。\n\n公司政策重點：[填入辦公時間、退換/跟進原則]\n客戶來信：\n[貼上查詢內容]",
+      "source_url": "https://zapier.com/blog/ai-customer-service/",
+      "source_name": "Zapier Blog",
+      "published_date": "2026-12-20",
+      "added_date": "2026-12-23",
+      "image_url": ""
+    },
+    {
+      "id": "a1b2c3d4e505",
+      "title": "每日將英文長篇資訊壓縮成 3 分鐘職場簡報",
+      "category": "個人效率",
+      "audience": "一般上班族、產品經理、管理層",
+      "pain_point": "想追最新 AI 工具同行業報告，但開咗十幾個英文分頁根本冇時間睇完，收藏喺 Bookmark 最後變咗數位塵埃。",
+      "steps": [
+        "每朝揀 1 至 3 篇最有興趣嘅英文文章或報告，複製內文重點。",
+        "用下面 Prompt 強制 AI 抽出「對香港職場有咩實際用途」，唔好只係泛泛翻譯。",
+        "將真正值得跟進嘅工具或做法抄落個人筆記，每週五用 10 分鐘試用一個。"
+      ],
+      "prompt": "你係我嘅個人研究助理。請將以下英文文章內容，濃縮成一份 3 分鐘內睇完嘅繁體中文（香港職場易讀語氣）簡報：\n1. 一句話講明呢篇文核心講緊咩\n2. 3 個最實際嘅重點（避免空泛形容詞）\n3. 對我日常工作有咩直接應用場景？\n4. 如果我想即刻試，第一步可以點做？（限 2 行內）\n\n我嘅職位與工作範圍：[例如：中小企市場策劃]\n英文內容：\n[貼上文章內容]",
+      "source_url": "https://dev.to/t/ai",
+      "source_name": "Dev.to - AI",
+      "published_date": "2026-12-21",
+      "added_date": "2026-12-23",
+      "image_url": "https://dev-to-uploads.s3.amazonaws.com/uploads/articles/3otvb2z646ytpt1hl2rv.jpg"
+    },
+    {
+      "id": "a1b2c3d4e506",
+      "title": "用 RSS 加自動化工具定時生成每日團隊日報",
+      "category": "自動化串接",
+      "audience": "團隊負責人、數碼轉型人員、創業者",
+      "pain_point": "每朝都要人手打開幾個網站搵最新工具動態，再整理貼去團隊群組，既重複又容易忙起上嚟就斷咗。",
+      "steps": [
+        "喺 n8n、Zapier 或 GitHub Actions 設定定時觸發器（例如每日香港時間早上 8 點）。",
+        "連接公開 RSS 來源抓取出最新文章標題與連結，過濾掉已經推送過嘅重複網址。",
+        "呼叫 Gemini API 將精選文章轉成統一結構嘅繁體中文卡片，再自動更新去網頁或群組。"
+      ],
+      "prompt": "你係自動化工作流架構師。請幫我設計一個簡單、低成本甚至免費嘅每日自動摘要工作流，用繁體中文列出：\n1. 建議串接工具組合（適合唔熟寫程式嘅新手）\n2. 數據流向（觸發時間 → 抓取來源 → 去重方式 → AI 摘要 → 輸出位置）\n3. 每個節點需要設定嘅關鍵欄位同防錯提示（例如 API 限流或來源死鏈）\n\n我想追蹤嘅主題：[填入主題，例如：HR 科技 / 行業新聞]\n輸出目標：[例如：靜態網頁 / Email / Slack]\n預算偏好：[免費優先 / 每月 USD 10 內]",
+      "source_url": "https://blog.n8n.io/how-to-build-an-ai-agent/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-22",
+      "added_date": "2026-12-23",
+      "image_url": ""
+    }
+  ]
 }
