@@ -1,7 +1,25 @@
 {
-  "updated_at": "2026-12-25T08:42:45+08:00",
-  "total": 21,
+  "updated_at": "2026-12-26T08:41:58+08:00",
+  "total": 22,
   "cases": [
+    {
+      "id": "1bf29f304474",
+      "title": "n8n AI SDR 客戶對齊公司價值觀實戰指南",
+      "category": "自動化串接",
+      "audience": "項目經理、業務發展",
+      "pain_point": "擔心自動化銷售代理可能損壞品牌形象或偏離公司核心價值觀",
+      "steps": [
+        "定義核心價值觀清單並設定明確的邊界參數供 AI 參考",
+        "建立審核機制，讓 AI 生成的客戶互動內容需人工核准後方可發送",
+        "定期分析互動數據並調整 AI 提示詞，確保行為持續符合公司文化"
+      ],
+      "prompt": "我是一位[職位]，想要為我的公司建立一個 AI 銷售代理。請幫我設計一個工作流，讓 AI 客戶互動能夠符合我們公司的[核心價值觀]，同時確保所有回覆都經過人工審核。請提供具體的提示詞結構和審核流程建議。",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/2026/11/n8n_on_n8n_04_Freddie_blog_header.jpg",
+      "source_url": "https://blog.n8n.io/how-we-built-an-ai-sdr-that-aligns-with-our-company-values/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-17",
+      "added_date": "2026-12-26"
+    },
     {
       "id": "982915bbe34c",
       "title": "n8n 成為企業 AI 編排層，讓代理走出試驗進核心業務",
