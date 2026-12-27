@@ -1,7 +1,97 @@
 {
-  "updated_at": "2026-12-26T08:41:58+08:00",
-  "total": 22,
+  "updated_at": "2026-12-27T08:39:28+08:00",
+  "total": 27,
   "cases": [
+    {
+      "id": "723567f9f4d5",
+      "title": "Google Slides 語音旁白一鍵生成",
+      "category": "文書與會議",
+      "audience": "行政、項目經理",
+      "pain_point": "需要快速將口語轉文字，或錄製簡報講解，卻苦無時間使用專業軟件。",
+      "steps": [
+        "打開 Google Slides，點擊右側欄的「錄製」並選擇「錄製影片」",
+        "清晰講述簡報內容，系統會自動生成影片並同步投射到投影片",
+        "完成後即可直接播放或下載影片，無需額外編輯或軉檔。"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「Google Slides 語音旁白一鍵生成」呢個主題，協助【行政、項目經理】解決以下痛點：需要快速將口語轉文字，或錄製簡報講解，卻苦無時間使用專業軟件。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F7xty7fj3aebo3t5sj2hi.webp",
+      "source_url": "https://dev.to/voiceen/how-to-do-a-voiceover-on-google-slides-4nbj",
+      "source_name": "Dev.to - Productivity",
+      "published_date": "2026-12-27",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "43dc16f2819e",
+      "title": "領袖風格的執行摘要與理事會備忘錄",
+      "category": "文書與會議",
+      "audience": "高層管理、項目總監",
+      "pain_point": "行政文件常被指為「AI 髒話」，閱讀者只用兩分鐘瀏覽，易流於套模板卻缺乏決策價值。",
+      "steps": [
+        "先列出三個關鍵決策點，再用最少字數說明背景與行動建議",
+        "避免使用「利用」、「賦能」等套路詞，改用具體數據與行動導向語言",
+        "最後以「建議採納」或「需要進一步討論」作收尾，確保讀者一目了然。"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「領袖風格的執行摘要與理事會備忘錄」呢個主題，協助【高層管理、項目總監】解決以下痛點：行政文件常被指為「AI 髒話」，閱讀者只用兩分鐘瀏覽，易流於套模板卻缺乏決策價值。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fsaj4z37ewfqn5t68fc8q.png",
+      "source_url": "https://dev.to/luka_3f773b010e03a19a242a/drafting-executive-summaries-and-board-memos-that-actually-sound-like-leadership-5h5d",
+      "source_name": "Dev.to - AI",
+      "published_date": "2026-12-27",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "8e87a4d2d6a5",
+      "title": "Vibe Coding 易導致的無障礙債務",
+      "category": "排版與設計",
+      "audience": "UI/UX 設計師、產品經理",
+      "pain_point": "AI 生成的設計草本往往忽視無障礙標準，導致最終產品需要額外大量修訂以符合無障礙規範。",
+      "steps": [
+        "在 AI 生成設計稿後，立即使用自動化無障礙檢測工具掃描潛在違規項目",
+        "檢查顏色對比度、鍵盤導航邏輯以及替代文字是否完整",
+        "將發現的問題列入清單，人工審視後優先修復最影響用戶體驗的項目。"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「Vibe Coding 易導致的無障礙債務」呢個主題，協助【UI/UX 設計師、產品經理】解決以下痛點：AI 生成的設計草本往往忽視無障礙標準，導致最終產品需要額外大量修訂以符合無障礙規範。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "http://files.smashing.media/articles/accessibility-debt-vibe-coding/accessibility-debt-vibe-coding.jpg",
+      "source_url": "https://smashingmagazine.com/2026/12/accessibility-debt-vibe-coding/",
+      "source_name": "Smashing Magazine",
+      "published_date": "2026-12-17",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "d8ff1ef8dc86",
+      "title": "自動化技術 RFP 回覆，避免 hallucination",
+      "category": "自動化串接",
+      "audience": "業務發展、技術總監",
+      "pain_point": "手寫企業級 RFP 耗時極長，通用 LLM Wrapper 草稿易產生誤導性資訊，增加審核風險。",
+      "steps": [
+        "先建構一個由公司過往成功案例與認證組成的知識庫作為基礎資料",
+        "使用支援 RAG（檢索增強生成）的 AI 工具，強制引用知識庫內容而非憑空生成",
+        "最終草稿由資深工程師審核關鍵 SLA 與架構說明後方可發送。"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「自動化技術 RFP 回覆，避免 hallucination」呢個主題，協助【業務發展、技術總監】解決以下痛點：手寫企業級 RFP 耗時極長，通用 LLM Wrapper 草稿易產生誤導性資訊，增加審核風險。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fl1wqbnnq3xy92183cy3v.png",
+      "source_url": "https://dev.to/luka_3f773b010e03a19a242a/automating-technical-rfps-and-solution-briefs-without-hallucinated-capabilities-11cm",
+      "source_name": "Dev.to - AI",
+      "published_date": "2026-12-27",
+      "added_date": "2026-12-27"
+    },
+    {
+      "id": "43439ba4e1ad",
+      "title": "n8n 企業版 AI 助理，一鍵建 workflow",
+      "category": "自動化串接",
+      "audience": "運營經理、業務分析師",
+      "pain_point": "需要自動化重複性工作卻無程式背景，現有工具操作門檻高或缺乏統一管控。",
+      "steps": [
+        "在 n8n Enterprise 環境中啟用 AI 助理功能，透過自然語言描述想自動化的流程",
+        "AI 會即時生成對應的 workflow 圖，並支援即時測試與調整參數",
+        "確認無誤後一鍵部署，即可實現跨應用程式的自動串接與資料搬運。"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「n8n 企業版 AI 助理，一鍵建 workflow」呢個主題，協助【運營經理、業務分析師】解決以下痛點：需要自動化重複性工作卻無程式背景，現有工具操作門檻高或缺乏統一管控。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/2026/12/c7f6e50b-0aa9-4d5c-a302-5aea3ac4a213-1.png",
+      "source_url": "https://blog.n8n.io/n8n-assistant-for-enterprise-more-builders-same-governance-2/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-16",
+      "added_date": "2026-12-27"
+    },
     {
       "id": "1bf29f304474",
       "title": "n8n AI SDR 客戶對齊公司價值觀實戰指南",
