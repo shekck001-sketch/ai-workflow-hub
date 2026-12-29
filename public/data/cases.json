@@ -1,7 +1,97 @@
 {
-  "updated_at": "2026-12-27T08:39:28+08:00",
-  "total": 27,
+  "updated_at": "2026-12-29T09:08:54+08:00",
+  "total": 32,
   "cases": [
+    {
+      "id": "71ddd497cd2c",
+      "title": "挑戰 2027 年最強 AI 聲音助理：實戰對比與選型指南",
+      "category": "文書與會議",
+      "audience": "行政、項目經理",
+      "pain_point": "需要處理會議錄、設定提醒或錄音轉文字，但現有工具要麼精準度不足，要麼功能過於單一，難以融入日常工作流。",
+      "steps": [
+        "第一步：先列出你每天需要 AI 處理的具體聲音任務（如：會議轉錄、語音備忘、定時器設定等），並確認錄音品質。",
+        "第二步：根據任務類型測試 6 大主流 AI 聲音助理的語音辨識精準度與指令執行速度，比較它們的即時響應與多步驟自動化能力。",
+        "第三步：選擇精準度高、支援多語言且能與你現有的行程管理或筆記工具無縫串接的助理，設定好熱鍵或自動啟動規則。"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「挑戰 2027 年最強 AI 聲音助理：實戰對比與選型指南」呢個主題，協助【行政、項目經理】解決以下痛點：需要處理會議錄、設定提醒或錄音轉文字，但現有工具要麼精準度不足，要麼功能過於單一，難以融入日常工作流。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://images.ctfassets.net/lzny33ho1g45/6fWxrbDX6rqOSmPr0dEfA4/2c12d9334470fe9c0df73e5c72bd8b5b/ai-voice-assistants.jpg",
+      "source_url": "https://zapier.com/blog/ai-voice-assistants",
+      "source_name": "Zapier Blog",
+      "published_date": "2026-12-23",
+      "added_date": "2026-12-29"
+    },
+    {
+      "id": "753ff96bfe9f",
+      "title": "別再把 AI 當知識庫：精準微調避開預算燒光陷阱",
+      "category": "數據與報表",
+      "audience": "數碼營銷、產品經理",
+      "pain_point": "明明已經嘗試微調模型，但聊天機器人仍然引用過時資訊，導致專業決策出錯，且每次微調都耗費高昂成本卻效果有限。",
+      "steps": [
+        "第一步：先檢視你的提示詞結構，確認是否需要透過 RAG（檢索增強生成）而非微調來解決特定知識過時的問題。",
+        "第二步：如果確實需要微調，先準備一個乾淨、標註明確的小型數據集，避免使用整個價目表作為訓練集導致過擬合。",
+        "第三步：在微調前後分別設定「知識截止日」與「來源引用」機制，透過少量驗證集測試後再正式部署到生產環境。"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「別再把 AI 當知識庫：精準微調避開預算燒光陷阱」呢個主題，協助【數碼營銷、產品經理】解決以下痛點：明明已經嘗試微調模型，但聊天機器人仍然引用過時資訊，導致專業決策出錯，且每次微調都耗費高昂成本卻效果有限。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fgvyx77ndv8ghnhex1pa5.png",
+      "source_url": "https://dev.to/emongmarcc/where-ai-actually-helps-in-a-web-build-and-where-it-will-burn-you-28ad",
+      "source_name": "Dev.to - Productivity",
+      "published_date": "2026-12-29",
+      "added_date": "2026-12-29"
+    },
+    {
+      "id": "0b48c73de75e",
+      "title": "用 n8n 自動化網站導流：結構化 AI 輸出 + 人工審核",
+      "category": "自動化串接",
+      "audience": "營運主管、數碼營銷",
+      "pain_point": "網站導流訊息積壓信箱，缺乏優先級分類，導致重要客戶訊息易被忽略，跟進效率極低。",
+      "steps": [
+        "第一步：在 n8n 中建立一個網頁hook，自動抓取新來的網站導流訊息，並透過 AI 模型將訊息結構化為「客戶需求、預算範圍、時間敏感度」三個核心欄位。",
+        "第二步：設定 AI 輸出的 JSON 結構經過驗證後，自動將高優先級訊息推送到 CRM 或試算表，低優先級則放入審核佇列等待人工處理。",
+        "第三步：透過 n8n 的排程功能，每日自動匯總已處理與未處理的導流數據，並在試算表中生成跟進報表，確保不遺漏任何潛在客戶。"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「用 n8n 自動化網站導流：結構化 AI 輸出 + 人工審核」呢個主題，協助【營運主管、數碼營銷】解決以下痛點：網站導流訊息積壓信箱，缺乏優先級分類，導致重要客戶訊息易被忽略，跟進效率極低。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fk0k5rfh6u6uxrdko6rgq.png",
+      "source_url": "https://dev.to/gowthamprakashm/how-i-score-and-route-website-leads-with-n8n-structured-ai-output-and-human-review-5cai",
+      "source_name": "Dev.to - Automation",
+      "published_date": "2026-12-29",
+      "added_date": "2026-12-29"
+    },
+    {
+      "id": "6acf676b2057",
+      "title": "CI 環境一鍵檢測：AI 編輯器 robots.txt 規則是否阻礙搜索收錄",
+      "category": "數據與報表",
+      "audience": "SEO 專員、內容營銷",
+      "pain_point": "發布新的 robots.txt 規則後，不確定是否誤封鎖了重要的搜索引擎爬蟲，導致網頁索引消失或排名下降，事後發現已影響 SEO 效能。",
+      "steps": [
+        "第一步：在 CI/CD 流程中加入一個專門的驗證腳本，解析 robots.txt 規則並模擬主流搜索引擎（Google、Bing）的爬蟲行為。",
+        "第二步：透過測試工具模擬 AI 編輯器（如 GPTBot、Claude Crawler）的存取行為，檢查是否意外屏蔽了內容目錄或靜態資源。",
+        "第三步：每次提交前自動生成一份「規則變更影響報告」，列出可能被誤封鎖的 URL 清單，讓團隊在合併前即可修正風險。"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「CI 環境一鍵檢測：AI 編輯器 robots.txt 規則是否阻礙搜索收錄」呢個主題，協助【SEO 專員、內容營銷】解決以下痛點：發布新的 robots.txt 規則後，不確定是否誤封鎖了重要的搜索引擎爬蟲，導致網頁索引消失或排名下降，事後發現已影響 SEO 效能。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fnwnlq3knjga7krop56im.png",
+      "source_url": "https://dev.to/1clickdirectorybuilder/testing-your-directorys-robotstxt-rules-for-ai-crawlers-in-ci-4a9m",
+      "source_name": "Dev.to - AI",
+      "published_date": "2026-12-29",
+      "added_date": "2026-12-29"
+    },
+    {
+      "id": "a07d3c0385a3",
+      "title": "marketplace 視頻室刪除流程：授權檢查與版本控制",
+      "category": "影音與剪片",
+      "audience": "項目經理、客服主管",
+      "pain_point": "在 marketplace 平台上需要刪除客戶視頻室，但若流程缺乏授權檢查與版本確認，易導致誤刪重要內容或違反使用條款，引發客訴。",
+      "steps": [
+        "第一步：在刪除視頻室前，先執行強制的授權檢查程式碼，確認當前使用者擁有該客戶資源的刪除權限。",
+        "第二步：檢查視頻室的當前版本號與狀態標記，確認無進行中的編輯或轉碼任務後再執行刪除動作。",
+        "第三步：刪除完成後，觸發「粉出」機制將操作日誌同步至監控儀表板，並發送自動通知給客戶與內部團隊以作紀錄。"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「marketplace 視頻室刪除流程：授權檢查與版本控制」呢個主題，協助【項目經理、客服主管】解決以下痛點：在 marketplace 平台上需要刪除客戶視頻室，但若流程缺乏授權檢查與版本確認，易導致誤刪重要內容或違反使用條款，引發客訴。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fpzw2zc0fl1l8gdunbaog.png",
+      "source_url": "https://dev.to/tatefletcher6754/meeting-room-deletion-explained-access-checks-for-marketplace-support-editors-4f28",
+      "source_name": "Dev.to - Video",
+      "published_date": "2026-12-29",
+      "added_date": "2026-12-29"
+    },
     {
       "id": "723567f9f4d5",
       "title": "Google Slides 語音旁白一鍵生成",
