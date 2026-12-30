@@ -1,7 +1,61 @@
 {
-  "updated_at": "2026-12-29T09:08:54+08:00",
-  "total": 32,
+  "updated_at": "2026-12-30T08:41:28+08:00",
+  "total": 35,
   "cases": [
+    {
+      "id": "c468444af9b1",
+      "title": "API 突變成本控制：固定成本 GPU 雲平台實戰指南",
+      "category": "數據與報表",
+      "audience": "項目經理",
+      "pain_point": "AI API 成本每日波動大，預算難以預測，超支風險高。",
+      "steps": [
+        "每日自動抓取 482 個端點的費用快照，建立費用對照表",
+        "比對當日費用與前日變動，標記超過預算上限的模型",
+        "依據變動幅度決定是切換固定成本雲平台或調整使用量"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「API 突變成本控制：固定成本 GPU 雲平台實戰指南」呢個主題，協助【項目經理】解決以下痛點：AI API 成本每日波動大，預算難以預測，超支風險高。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8y7m9uthbuv15hlpp29m.png",
+      "source_url": "https://dev.to/mailmize/how-to-run-cold-email-from-chatgpt-or-claude-not-just-write-it-46a3",
+      "source_name": "Dev.to - Productivity",
+      "published_date": "2026-12-30",
+      "added_date": "2026-12-30"
+    },
+    {
+      "id": "3efac7423357",
+      "title": "單次 API 呼叫產出 70 組角色一致角色短片",
+      "category": "影音與剪片",
+      "audience": "數位營銷",
+      "pain_point": "製作 45 秒品牌廣告或微劇時，角色外觀會隨時間變化（身份漂移），影響品質。",
+      "steps": [
+        "準備 70 張參考資料作為角色外觀基準",
+        "透過 HappyWan API 一次性呼叫生成 45 秒影片框架",
+        "依序套用角色一致性檢核，確保畫面穩定"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「單次 API 呼叫產出 70 組角色一致角色短片」呢個主題，協助【數位營銷】解決以下痛點：製作 45 秒品牌廣告或微劇時，角色外觀會隨時間變化（身份漂移），影響品質。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fmedia.beatapi.io%2Fbeatapi%2Fdevto-covers%2Fc3745234ae89-happywan_beta_EN_16x9.png",
+      "source_url": "https://dev.to/beatapi_io/70-reference-assets-in-one-api-call-building-character-consistent-45s-videos-with-happywan-o9n",
+      "source_name": "Dev.to - Video",
+      "published_date": "2026-12-30",
+      "added_date": "2026-12-30"
+    },
+    {
+      "id": "53a14ae43a96",
+      "title": "AI 代理連業務系統：AgentCore 與 Arcade 認證對比",
+      "category": "自動化串接",
+      "audience": "數碼營銷",
+      "pain_point": "將 AI 代理連接內部工具時，認證流程複雜，缺乏審計記錄與政策管控。",
+      "steps": [
+        "先確認是否需要連接內部資料庫或第三方 API",
+        "依據需求選擇 AgentCore（更嚴謹的政策管控）或 Arcade（靈活的工具連接）",
+        "設定認證憑據與審計日誌，確保每次代理操作可追溯"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「AI 代理連業務系統：AgentCore 與 Arcade 認證對比」呢個主題，協助【數碼營銷】解決以下痛點：將 AI 代理連接內部工具時，認證流程複雜，缺乏審計記錄與政策管控。\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fwww.arcade.dev%2Fblog%2Fimages%2Fblog-share-card.jpg",
+      "source_url": "https://dev.to/arcade/amazon-bedrock-agentcore-vs-arcade-ai-agent-authentication-and-governance-533",
+      "source_name": "Dev.to - AI",
+      "published_date": "2026-12-30",
+      "added_date": "2026-12-30"
+    },
     {
       "id": "71ddd497cd2c",
       "title": "挑戰 2027 年最強 AI 聲音助理：實戰對比與選型指南",
