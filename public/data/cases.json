@@ -1,7 +1,97 @@
 {
-  "updated_at": "2026-12-30T08:41:28+08:00",
-  "total": 35,
+  "updated_at": "2026-12-31T08:39:22+08:00",
+  "total": 40,
   "cases": [
+    {
+      "id": "b6df7443e949",
+      "title": "用 Zapier 自動串接各大 AI 模型，慳返逐次切換嘅時間",
+      "category": "自動化串接",
+      "audience": "數碼營銷、營運、項目經理",
+      "pain_point": "AI 模型日新月異，每次有新模型都要手動複製貼上內容去唔同平台試，好浪費時間又難以比較效果。",
+      "steps": [
+        "喺 Zapier 入面揀一個觸發器（例如收到電郵或表單提交），再接駁 OpenAI、Anthropic、Google 等模型動作",
+        "設定同一個 Prompt 分別送去兩三個模型，將回覆自動寫入試算表方便並排比較",
+        "揀出表現最穩定嘅模型設做預設流程，之後新模型推出只需加一個分支測試"
+      ],
+      "prompt": "我想喺 Zapier 建立一個自動化工作流，將 [我的業務場景，例如：客戶查詢回覆] 用同一個 Prompt 同時送去 [模型A] 同 [模型B] 測試。請幫我設計：1) 觸發器建議；2) 一條適合兩個模型嘅通用 Prompt；3) 一個比較兩個輸出好壞嘅評分準則，方便我揀邊個模型做預設。",
+      "image_url": "https://images.ctfassets.net/lzny33ho1g45/2awXbtHeTyizr4gylzI9J3/d93d1780cbd8bdeff7f97880b5a17b37/ai-general-hero-purple.png",
+      "source_url": "https://zapier.com/blog/ai-models-on-zapier",
+      "source_name": "Zapier Blog",
+      "published_date": "2026-12-22",
+      "added_date": "2026-12-31"
+    },
+    {
+      "id": "084d26d0b87b",
+      "title": "自製電子墨水會議狀態顯示屏，同事一眼知你開緊會",
+      "category": "文書與會議",
+      "audience": "行政、IT、遙距工作嘅團隊主管",
+      "pain_point": "在家工作或開放式辦公室入面，同事成日喺你開會時行過嚟打斷，或者要逐個問你幾時得閒，好擾人。",
+      "steps": [
+        "將你嘅行事曆（Google 或 Outlook Calendar）透過 n8n 自動串接到電子墨水顯示屏",
+        "設定規則：有會議時顯示「開會中至 [時間]」，冇會議時顯示「可以搵我」",
+        "將顯示屏放喺門口或桌面當眼位，團隊唔使再靠估或傳訊息問你狀態"
+      ],
+      "prompt": "我想用 n8n 整一個會議狀態顯示工作流：讀取 [我的行事曆類型，例如 Google Calendar]，判斷未來 [X 分鐘] 內有冇會議，有就輸出「開會中至 [結束時間]」，冇就輸出「可以搵我」。請幫我寫出 n8n 嘅節點設定邏輯同埋狀態判斷嘅條件式，並建議點樣將結果推送去 [顯示裝置，例如 e-paper 屏或 Slack 狀態]。",
+      "image_url": "https://storage.ghost.io/c/0d/78/0d78b34c-0c5f-4975-900e-61d00ccb1c2d/content/images/2026/12/blog-header.png",
+      "source_url": "https://blog.n8n.io/do-not-disturb-building-an-e-paper-meeting-status-display-for-nod/",
+      "source_name": "n8n Blog",
+      "published_date": "2026-12-16",
+      "added_date": "2026-12-31"
+    },
+    {
+      "id": "1217a0e9ea02",
+      "title": "Seedance 2.5 一鏡到底出 30 秒廣告，唔使再剪接駁位",
+      "category": "影音與剪片",
+      "audience": "數碼營銷、內容創作者、社交媒體小編",
+      "pain_point": "以前用 AI 出超過 15 秒嘅影片廣告，要分幾段生成再人手剪接駁位，畫面唔連貫之餘又花大量後製時間。",
+      "steps": [
+        "先寫好一段完整 30 秒嘅廣告分鏡腳本，標明每個畫面嘅鏡頭運動同產品賣點",
+        "將腳本一次過輸入 Seedance 2.5 生成一鏡到底嘅片段，避免分段駁位",
+        "直接匯出放上社交平台，配合 [品牌] 嘅標準字幕同音樂範本完成發佈"
+      ],
+      "prompt": "請幫我寫一個 30 秒一鏡到底嘅 AI 影片廣告腳本，產品係 [產品名稱及賣點]，目標對象係 [受眾]，風格係 [例如：香港都市感、輕鬆幽默]。要求：1) 標明鏡頭運動（例如推近、平移）；2) 每個畫面 5 秒左右，總共 6 個畫面連貫敘事；3) 結尾有明確 call-to-action。輸出格式方便我直接貼入 Seedance 生成。",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fhermoso.ai%2Fassets%2Fog.v8.jpg",
+      "source_url": "https://dev.to/hermoso/seedance-25-30-seconds-of-ad-in-one-unbroken-take-295d",
+      "source_name": "Dev.to - Video",
+      "published_date": "2026-12-31",
+      "added_date": "2026-12-31"
+    },
+    {
+      "id": "3ebfea09eb99",
+      "title": "設計 AI 推薦功能時俾用戶話事，唔好硬塞選項",
+      "category": "排版與設計",
+      "audience": "UX 設計師、產品經理、開發團隊",
+      "pain_point": "AI 推薦功能成日俾人覺得「話咗算」，用戶唔知點解推薦呢樣嘢，結果唔信任又唔肯跟。",
+      "steps": [
+        "用五條問題框架檢視介面：推薦咩、點解推薦、有咩替代、點樣拒絕、拒絕後會點",
+        "喺每個推薦位加入簡短理由同「唔啱用？」嘅替代選項，俾用戶自己揀",
+        "收集用戶接受同拒絕推薦嘅數據，定期調整推薦邏輯同文案"
+      ],
+      "prompt": "我正在設計一個 [產品類型] 嘅 AI 推薦功能，想確保用戶有掌控感。請用「五個問題」框架幫我審視：1) 介面有冇講清楚推薦嘅理由；2) 用戶有冇替代選項同拒絕嘅自由；3) 拒絕之後體驗會唔會變差。請針對 [我嘅推薦場景] 提出具體嘅 UI 文案同互動設計建議，用繁體中文輸出。",
+      "image_url": "http://files.smashing.media/articles/designing-ai-recommendations-users-can-own/designing-ai-recommendations-users-can-own.jpg",
+      "source_url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/",
+      "source_name": "Smashing Magazine",
+      "published_date": "2026-12-22",
+      "added_date": "2026-12-31"
+    },
+    {
+      "id": "e282d229719a",
+      "title": "整一份客戶會睇嘅網站更新紀錄，唔再白做功夫",
+      "category": "客戶與營運",
+      "audience": "項目經理、freelancer、網頁開發及維護團隊",
+      "pain_point": "每次幫客戶更新網站都冇人知你做過啲咩，客戶覺得冇嘢做，續約同加單都難啲傾。",
+      "steps": [
+        "每次更新後即刻用統一範本記低：改咗咩、影響邊版、幾時完成",
+        "用平實語言寫摘要（唔好用技術術語），附前後對比截圖俾客戶一眼睇明",
+        "每月將紀錄整理成一頁式月報發俾客戶，順便標示下月建議跟進事項"
+      ],
+      "prompt": "請幫我建立一份客戶網站更新紀錄範本，客戶係 [行業/客戶名稱]。要求：1) 每條紀錄包含：更新項目、影響頁面、完成日期、對客戶嘅實際好處；2) 用非技術人員都睇得明嘅繁體中文；3) 另外幫我寫一段每月總結嘅開場白，方便我電郵俾客戶時直接用，語氣專業但唔會太硬。",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F3lh0rhbd1w4a9myh98t7.jpg",
+      "source_url": "https://dev.to/webmoment/how-to-keep-a-client-website-changelog-theyll-actually-read-4236",
+      "source_name": "Dev.to - Productivity",
+      "published_date": "2026-12-31",
+      "added_date": "2026-12-31"
+    },
     {
       "id": "c468444af9b1",
       "title": "API 突變成本控制：固定成本 GPU 雲平台實戰指南",
