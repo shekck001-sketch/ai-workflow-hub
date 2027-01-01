@@ -1,7 +1,97 @@
 {
-  "updated_at": "2026-12-31T08:39:22+08:00",
-  "total": 40,
+  "updated_at": "2027-01-01T08:44:05+08:00",
+  "total": 45,
   "cases": [
+    {
+      "id": "caba27cb4baa",
+      "title": "三個 n8n 實戰工作流：錯誤分支、自動重試加 Slack 審批",
+      "category": "自動化串接",
+      "audience": "中小企老闆、營運主管、IT 支援",
+      "pain_point": "網上搵到嘅 n8n 範本多數只係「開心路徑」示範，一遇到格式錯嘅 webhook 或者 API 限速就即刻死機，冇人跟進。",
+      "steps": [
+        "喺每個工作流加入錯誤分支，捉住 malformed payload 同 API 限速情況，自動記錄唔好靜靜哋失敗",
+        "為 OpenAI 等外部 API call 設定自動重試同退避機制，避免一時網絡問題搞冧成條流程",
+        "喺關鍵位（例如出單、退款）加 Slack 審批閘門，同事一鍵批准先繼續行落去"
+      ],
+      "prompt": "我經營一間香港中小企，想用 n8n 自動串接 [描述你嘅業務流程，例如：客戶落單後自動開單並通知團隊]。請幫我設計一個穩陣嘅工作流，包含：1) 錯誤分支處理 malformed webhook payload；2) API 限速時嘅自動重試策略；3) 喺 [關鍵決策位] 加 Slack 審批閘門。請列出所需節點、設定重點同測試步驟。",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F5enqxo98adk35l5wb6yo.png",
+      "source_url": "https://dev.to/bizmanager_ops/3-n8n-workflows-i-packaged-for-small-shop-ops-error-branches-retries-and-a-slack-approval-gate-3ne8",
+      "source_name": "Dev.to - Automation",
+      "published_date": "2027-01-01",
+      "added_date": "2027-01-01"
+    },
+    {
+      "id": "c5774c9db642",
+      "title": "Video Captioner Pro 教學：AI 場景分割、自動字幕配 Whisper",
+      "category": "影音與剪片",
+      "audience": "內容創作者、社交媒體小編、市場部同事",
+      "pain_point": "剪片最花時間嘅係逐段分割場景同打字幕，人手做一條片隨時兩三個鐘，出貨速度永遠追唔上。",
+      "steps": [
+        "用 Video Captioner Pro 2.3 嘅 AI 場景分割功能，自動將長片切成一段段，唔使人手逐個剪",
+        "用 Whisper 本地語音辨識自動生成字幕，廣東話英文都認得，再手動執漏",
+        "匯出前預覽字幕時間軸，微調後一鍵輸出成品"
+      ],
+      "prompt": "我想用 Video Captioner Pro 2.3 加 Whisper 幫 [片種，例如：產品宣傳片／訪談片] 自動加字幕同剪輯。請逐步教我：1) 點樣設定 AI 場景分割參數；2) 點樣用 Whisper 生成 [語言，例如：廣東話] 字幕並匯出 SRT；3) 匯出前要檢查啲咩先唔會甩字幕。我嘅電腦配置係 [顯示卡型號／RAM]。",
+      "image_url": "https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fmyow82z3gzazlsl4wgh1.png",
+      "source_url": "https://dev.to/furkangozukara/video-captioner-pro-23-tutorial-ai-scene-splitting-captions-whisper-2hdj",
+      "source_name": "Dev.to - Video",
+      "published_date": "2027-01-01",
+      "added_date": "2027-01-01"
+    },
+    {
+      "id": "bfc60524ed4a",
+      "title": "Claude 唔好燒盡用量：2027 保住上下文嘅實戰工作流",
+      "category": "個人效率",
+      "audience": "自由工作者、開發者、顧問",
+      "pain_point": "同 Claude 傾咗二十分鐘項目背景，啱啱入正題就撞用量上限，成個對話上下文冇晒要由頭嚟過，極嘥時間。",
+      "steps": [
+        "將項目背景、規範同常用指令寫入一個固定嘅項目文件，每次開新對話先貼入去，唔好靠長對話累積記憶",
+        "將大任務拆細做獨立短對話，每個對話只處理一件事，減少上下文膨脹",
+        "定期叫 Claude 總結目前進度同未完事項，貼落試算表或筆記做跟進，方便下次接手"
+      ],
+      "prompt": "我用 Claude 處理 [你嘅工作類型，例如：客戶提案／寫程式]，成日撞用量上限兼冇晒上下文。請幫我設計一個工作流：1) 寫一份可以每次開新對話時貼上嘅項目背景模板（包含 [項目目標、受眾、語氣、技術規範]）；2) 建議點樣將 [具體任務] 拆做獨立小對話；3) 俾一個對話結束前嘅進度總結 prompt，方便我存入筆記跟進。",
+      "image_url": "https://media2.dev.to/dynamic/image/width=800%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fqnwqfm9ag9hbostng68j.png",
+      "source_url": "https://dev.to/joekurt/how-to-stop-claude-from-burning-usage-limits-and-losing-context-2027-workflow-586g",
+      "source_name": "Dev.to - Productivity",
+      "published_date": "2027-01-01",
+      "added_date": "2027-01-01"
+    },
+    {
+      "id": "bf593d876753",
+      "title": "一鍵審計網站：AI 爬蟲、MCP、SEO 同 GEO 全套檢查",
+      "category": "內容與營銷",
+      "audience": "數碼營銷、SEO 專員、網站管理員",
+      "pain_point": "而家唔止 Google 爬你個網，AI agent 都會嚟爬，但好多公司連自己網站對 AI 嘅可讀度係點都唔知，流量靜靜哋流失。",
+      "steps": [
+        "用呢個零依賴 CLI 工具掃描網站，檢查 robots.txt 對 AI 爬蟲嘅設定同埋 MCP 支援",
+        "睇報告搵出 AI agent 撞板嘅位，例如封鎖咗主流 AI 爬蟲或者結構資料混亂",
+        "按報告逐項修正，再跑一次驗證，確保 SEO 同 GEO（AI 搜尋排名）都有改善"
+      ],
+      "prompt": "我負責管理 [公司網站網址]，想確保網站對 AI 爬蟲同 AI 搜尋引擎友善。請幫我：1) 列出主流 AI 爬蟲（例如 GPTBot、ClaudeBot 等）同佢哋喺 robots.txt 嘅建議設定；2) 檢查 [我嘅行業，例如：零售／B2B 服務] 網站常見嘅 GEO 問題清單；3) 俾一份修正優先次序，話我知邊樣影響 AI 搜尋曝光最大。",
+      "image_url": "https://opengraph.githubassets.com/2269adc15e8be62855b9a92f632894f07e7a864380771fa224d8badde3c8d7a0/fritzpaz/agent-web-ranker",
+      "source_url": "https://github.com/fritzpaz/agent-web-ranker",
+      "source_name": "Hacker News (Show HN AI)",
+      "published_date": "2027-01-01",
+      "added_date": "2027-01-01"
+    },
+    {
+      "id": "5bce9ca81dd1",
+      "title": "ClickUp 定 Asana？2027 項目管理工具揀邊個好",
+      "category": "文書與會議",
+      "audience": "項目經理、行政、團隊主管",
+      "pain_point": "公司想統一用一個項目管理工具，但 ClickUp 話自己係「萬能 app」有過百個功能，Asana 又話自己專注清晰，揀錯咗成個團隊要重新適應。",
+      "steps": [
+        "先列清團隊實際需要：係要一站式（文件、視像會議、任務全部一齊）定係要簡潔清晰嘅任務流",
+        "試用兩邊免費版兩星期，用同一個真實項目行一次，睇邊個上手快、跟進順",
+        "比較整合能力同價錢，揀好後寫一份內部使用指引，統一全隊用法"
+      ],
+      "prompt": "我哋係一間 [公司規模，例如：15 人] 嘅香港 [行業] 公司，想揀 ClickUp 定 Asana 做項目管理。我哋主要需求係 [例如：客戶跟進、內容排期、跨部門協作]。請幫我：1) 針對我哋需求比較兩個工具嘅強弱項；2) 建議一個兩星期試用計劃，包含要測試嘅具體場景；3) 俾一份揀工具嘅決策清單俾我同團隊過。",
+      "image_url": "https://images.ctfassets.net/lzny33ho1g45/1Z5avZrEQtCFENjtUtjcXE/cd52e4a8553be36294a9fd64b30830c3/clickup-vs-asana-hero-2027.png",
+      "source_url": "https://zapier.com/blog/clickup-vs-asana",
+      "source_name": "Zapier Blog",
+      "published_date": "2026-12-23",
+      "added_date": "2027-01-01"
+    },
     {
       "id": "b6df7443e949",
       "title": "用 Zapier 自動串接各大 AI 模型，慳返逐次切換嘅時間",
