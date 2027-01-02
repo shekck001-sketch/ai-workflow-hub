@@ -1,7 +1,97 @@
 {
-  "updated_at": "2027-01-01T08:44:05+08:00",
-  "total": 45,
+  "updated_at": "2027-01-02T08:40:14+08:00",
+  "total": 50,
   "cases": [
+    {
+      "id": "4e3bda3e69e4",
+      "title": "Claude 4 模型選型指南：Haiku、Sonnet、Opus、Fable 四大模型特性對比",
+      "category": "數據與報表",
+      "audience": "項目經理、數碼營銷",
+      "pain_point": "面對不同複雜度嘅任務，難以判斷用哪個 Claude 模型可以最經濟、最準確完成",
+      "steps": [
+        "先確認任務屬性：Haiku 適合快速回覆、Sonnet 處理常規複雜任務、Opus 處理極度邏輯推理、Fable 專注創意內容生成",
+        "根據預算與響應速度需求對照模型定價與上限，選出最符合成本效益嘅方案",
+        "在專案初期先用輕量模型測試，若效果不足再升級至更強大嘅模型"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「Claude 4 模型選型指南：Haiku、Sonnet、Opus、Fable 四大模型特性對比」呢個主題，協助【項目經理、數碼營銷】解決以下痛點：面對不同複雜度嘅任務，難以判斷用哪個 Claude 模型可以最經濟、最準確完成\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://images.ctfassets.net/lzny33ho1g45/3TArNNHRcnzSz0TLoUPJgR/a46b805bc8fd51699f0fc4d1cd28fa62/claude-app-tips-hero.jpg",
+      "source_url": "https://zapier.com/blog/claude-models",
+      "source_name": "Zapier Blog",
+      "published_date": "2026-12-22",
+      "added_date": "2027-01-02"
+    },
+    {
+      "id": "a9bdcd19dfad",
+      "title": "Claude 技能自動觸發問題實戰解決",
+      "category": "個人效率",
+      "audience": "行政、項目經理",
+      "pain_point": "Claude 技能經常無法觸發，因為描述被隱藏，技能列表只佔上下文極少比例，導致難以啟動預期功能",
+      "steps": [
+        "檢查技能描述是否完整啟用，必要時手動複製貼上完整指令至對話上下文",
+        "使用特定關鍵字或指令手動啟動技能，避免依賴自動偵測機制",
+        "定期清理過時技能，保持技能列表精簡，確保上下文容量不被雜訊佔據"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「Claude 技能自動觸發問題實戰解決」呢個主題，協助【行政、項目經理】解決以下痛點：Claude 技能經常無法觸發，因為描述被隱藏，技能列表只佔上下文極少比例，導致難以啟動預期功能\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fdhmycl0uh5tlm0l87qma.png",
+      "source_url": "https://dev.to/leandrocaladoapiglitch/claude-skills-not-triggering-15-can-be-too-many-4164",
+      "source_name": "Dev.to - Productivity",
+      "published_date": "2027-01-02",
+      "added_date": "2027-01-02"
+    },
+    {
+      "id": "3cd03a3064f8",
+      "title": "核准前先算帳：Grant 變更覆蓋率檢查指南",
+      "category": "數據與報表",
+      "audience": "項目經理、行政",
+      "pain_point": "在模型編輯器中核准 Grant 變更時，可能會靜默刪除直接成員，導致團隊結構與資源分配出現差異",
+      "steps": [
+        "在批准前使用專用工具計算覆蓋率變化，確認成員列表完整性",
+        "交叉檢查編輯器顯示嘅兩個授權列表是否一致，特別關注被移除項目",
+        "設定自動提醒機制，在每次 Grant 變更前檢查成員完整性，避免事後追補"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「核准前先算帳：Grant 變更覆蓋率檢查指南」呢個主題，協助【項目經理、行政】解決以下痛點：在模型編輯器中核准 Grant 變更時，可能會靜默刪除直接成員，導致團隊結構與資源分配出現差異\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2F8fzr53wmnbvn4jfbqbpe.png",
+      "source_url": "https://dev.to/apppro_5726/before-you-approve-a-grant-change-compute-its-coverage-delta-16de",
+      "source_name": "Dev.to - AI",
+      "published_date": "2027-01-02",
+      "added_date": "2027-01-02"
+    },
+    {
+      "id": "85601a8f8f29",
+      "title": "Google 假來電檢測：對抗 AI 生成詐騙新防線",
+      "category": "影音與剪片",
+      "audience": "行政、客服人員",
+      "pain_point": "面對日益增多嘅 AI 生成詐騙電話，難以分辨真實來電與偽裝來電，業務溝通安全受脅",
+      "steps": [
+        "啟用 Google 假來電檢測功能，讓系統自動分析來電特徵標記潛在風險",
+        "接聽時留意語音節奏、背景聲與實時語意邏輯是否符合常理",
+        "若懷疑為 AI 生成詐騙，立即掛斷並透過官方管道核實聯絡人身份"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「Google 假來電檢測：對抗 AI 生成詐騙新防線」呢個主題，協助【行政、客服人員】解決以下痛點：面對日益增多嘅 AI 生成詐騙電話，難以分辨真實來電與偽裝來電，業務溝通安全受脅\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "https://media2.dev.to/dynamic/image/width=1200,height=627,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fwipiromey5btv12cc15m.png",
+      "source_url": "https://dev.to/yagyaraj_sharma_6cd410179/googles-fake-call-detection-a-game-changer-in-the-fight-against-ai-generated-scams-1cb8",
+      "source_name": "Dev.to - Automation",
+      "published_date": "2027-01-02",
+      "added_date": "2027-01-02"
+    },
+    {
+      "id": "4d25286ff61f",
+      "title": "AI 代理互通協作：Hum 讓代理之間對話",
+      "category": "自動化串接",
+      "audience": "項目經理、數碼營銷",
+      "pain_point": "需要多個 AI 代理協同完成任務，卻發現各自獨立運作，難以實現數據與指令實時串接共享",
+      "steps": [
+        "安裝並配置 Hum 平台，連接多個現有嘅 AI 代理或自建代理",
+        "設定對話協議與數據交換格式，明確各代理嘅角色與責任範圍",
+        "進行測試流程，確認代理之間能自動交換指令與資訊，實現任務自動串接"
+      ],
+      "prompt": "你係一位熟悉香港職場效率嘅 AI 顧問。請針對「AI 代理互通協作：Hum 讓代理之間對話」呢個主題，協助【項目經理、數碼營銷】解決以下痛點：需要多個 AI 代理協同完成任務，卻發現各自獨立運作，難以實現數據與指令實時串接共享\n請根據以下資料，用繁體中文列出：\n1. 最簡單易上手嘅執行流程（3 步內）\n2. 可以即刻套用嘅檢核清單或範本草稿\n3. 避免出錯嘅注意事項\n\n我的實際工作內容／資料：\n[貼上你的資料]",
+      "image_url": "",
+      "source_url": "https://www.producthunt.com/products/hum-9",
+      "source_name": "Product Hunt",
+      "published_date": "2027-01-01",
+      "added_date": "2027-01-02"
+    },
     {
       "id": "caba27cb4baa",
       "title": "三個 n8n 實戰工作流：錯誤分支、自動重試加 Slack 審批",
